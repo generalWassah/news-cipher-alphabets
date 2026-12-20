@@ -1,43 +1,37 @@
-# palestine_cipher
-🔐 Palestine Cipher
+# 🔐 NEWS Cipher Alphabets
 
-The Palestine Cipher is a modern symmetric encryption scheme that extends the classical Vigenère cipher with advanced diffusion and non-periodic key generation. It introduces the Palestine Key and the NEWS functions (North, East, West, South), combined in three enhancements: Alpha, Beta, and Gamma.
+NEWS Cipher Alphabets is a symmetric encryption implementation that extends the classical Vigenère cipher through reversible diffusion and non-repeating key expansion.
 
-✨ Enhancements
+It introduces four directional NEWS functions: **North, East, West, and South**, derived from Homogeneous Linear Diophantine Equations (HLDEs).
 
-Alpha
+## ✨ Enhancements
 
-Generates a non-periodic Palestine Key from the Vigenère key.
+### Alpha — Key Expansion
+- Expands a conventional Vigenère key into a non-repeating key sequence.
+- Applies Vigenère-style encryption using the expanded key.
 
-Encryption is Vigenère-style but with the expanded key.
+### Beta — NEWS Diffusion
+- Applies reversible NEWS diffusion directly to the plaintext without block division.
+- Uses a conventional repeating Vigenère key for encryption.
+- Uses recurrence-based computation to avoid explicit large matrix operations.
 
-Beta
+### Gamma — Combined Implementation
+- Combines Alpha and Beta.
+- Applies NEWS diffusion to plaintext and non-repeating key expansion.
+- Uses recurrence-based computation to avoid explicit large matrix operations.
 
-Applies NEWS diffusion to the plaintext (without breaking into blocks).
+## 📖 Encryption and Decryption
 
-Uses a simple repeated Vigenère key.
+1. **Diffusion:** Transforms plaintext using a selected NEWS function.
+2. **Diffusion Mode:** Transforms plaintext using a selected diffusion mode function together with a selected NEWS function.
+3. **Key Expansion:** Expands the original key into a non-repeating sequence.
+4. **Encryption:** Combines the plaintext or transformed plaintext and expanded key through Vigenère-style modular arithmetic.
+5. **Decryption:** Reverses the operations to recover the original plaintext.
 
-Gamma (Optimized Implementation)
+## 🔬 Mathematical Foundation
 
-Combines Alpha + Beta.
+The NEWS functions are derived from HLDEs and provide structured reversible transformations. Their compact recurrence-based implementation offers a computational alternative to explicit matrix multiplication and supports different alphabet sizes.
 
-Plaintext is diffused using NEWS functions, and the key is expanded iteratively.
+## ⚠️ Security Note
 
-Ciphertext achieves randomness with index of coincidence ≈ 1/26.
-
-Efficient design avoids large matrix computations.
-
-📖 Process
-
-Diffusion – Plaintext transformed with NEWS functions.
-
-Key Expansion – Short key expanded into a long non-periodic Palestine Key.
-
-Encryption – Vigenère-style combination of diffused plaintext and expanded key.
-
-Decryption – Reverse process to recover plaintext.
-
-🌍 Live Demo
-
-Try it here:
-🔗 palestineguard.w3spaces.com
+The design explores improved ciphertext distribution and reversible diffusion. Statistical properties, including an index of coincidence approaching \(1/26\) for a 26-character alphabet, do not independently establish cryptographic security. Independent cryptanalysis is necessary before deployment in security-critical applications.

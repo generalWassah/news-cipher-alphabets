@@ -1,0 +1,3280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEWS Cipher</title>
+    <link rel="stylesheet" href="styles/cipherNEWSStyle.css">
+    <!-- MathJax -->
+    <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\', '\']],
+                tags: "ams",
+            }
+        };
+    </script>
+    <script async src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>NEWS Cipher Alphabets</h1>
+        <nav>
+            <ul>
+                <li><a href="#program-description">Program Description</a></li>
+                <li><a href="#analysis-metric">Cryptanalysis</a></li>
+                <li><a href="#key-expansion">Key Expansion</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        <section class="container" id="encrypt-section">
+            <div id="cipher_select_cont">
+                <label for="select_cipher" id="choose_cipher">Cipher:</label>
+                <select id="select_cipher">
+                    <option value="alpha">Alpha</option>
+                    <option value="beta">Beta</option>
+                    <option value="gamma">Gamma</option>
+                    <option value="classical_Vigenere">Vigenère</option>
+                </select>
+            </div>
+            <div id="cipher_container">
+                <h1 id="cipher_type">NEWS Cipher: Gamma</h1>
+            </div>
+            <h2>Encrypt / Decrypt</h2>
+            <div id="cipherEncDecCon">
+                <div id="func_implement_container" class='func_implement_container'>
+
+                    <div class='functions_container'>
+                        <div>
+                            <input id='news_diffusion_option' class="small_input_and_select" type='checkbox'
+                                checked="true">
+                            <span class='my-dif-imp-label'>Diffusion:</span>
+                        </div>
+                        <div>
+                            <select id="mySelectFunc" class="select" name="newsfunctions">
+                                <option value="north">North</option>
+                                <option value="north_odd">NorthOdd</option>
+                                <option value="south">South</option>
+                                <option value="south_odd">SouthOdd</option>
+                                <option value="east">East</option>
+                                <option value="east_odd">EastOdd</option>
+                                <option value="west">West</option>
+                                <option value="west_odd">WestOdd</option>
+
+                            </select>
+                        </div>
+                    </div><!-- functions_container -->
+
+                    <div class="implementations_container">
+                        <div>
+                            <input id='news_diffusion_mode_option' class="small_input_and_select" type='checkbox'> <span
+                                class='my-dif-imp-label'>Diffusion Modes:</span>
+                        </div>
+                        <div>
+                            <select id="mySelectMode" class="select" name="newsImplementations">
+                                <option value="outward">OutWardMode</option>
+                                <option value="inward">InWardMode</option>
+                                <option value="rightward">RightWardMode</option>
+                                <option value="rightwardReversed">RightWardReversedMode</option>
+                                <option value="leftward">LeftWardMode</option>
+                                <option value="leftwardReversed">LeftWardReversedMode</option>
+                            </select>
+                        </div>
+                    </div><!-- implementation -->
+
+                </div><!-- func_implement_container -->
+                <div>
+                    <div class="label-n-encDec">
+                        <div> <label class='my-label' for="input">Input:</label></div>
+                        <div class="enc-dec-options">
+                            <div><input id="encRadio" type="radio" name="encDecRadio" checked="true" /><label
+                                    class="my-label">Encryption</label></div>
+                            <div><input id="decRadio" type="radio" name="encDecRadio" /><label
+                                    class="my-label">Decryption</label>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea class="main-boxes" id="input"
+                        placeholder="Enter plaintext">We will meet tomorrow at 0330 hrs. Code: 874</textarea>
+                    <div>
+                        <span id="lettersLen"></span>
+                        <span id="digitsLen"></span>
+                    </div>
+                </div>
+                <div id="diff-orbit-inputs" class="diff-orbit-inputs">
+
+                    <div class="indexes">
+                        <div id="_SILcontainer">
+                            <label for='_SubstitutionIndexL' class='my-label'>SIL:</label>
+                            <input id="_SubstitutionIndexL" class='orbit-Pal' type="number" min="0" value="0" />
+                        </div>
+                        <div id="_OILcontainer">
+                            <label for='orbitIndexL' class='my-label'>OIL:</label>
+                            <input id='orbitIndexL' class='orbit-Pal' type="number" min="1" value="1" />
+                        </div>
+                    </div>
+
+                    <div class="indexes">
+                        <div id="_SIDcontainer">
+                            <label for='_SubstitutionIndexD' class='my-label'>SID:</label>
+                            <input id="_SubstitutionIndexD" class='orbit-Pal' type="number" min="0" value="0" />
+                        </div>
+                        <div id="_OIDcontainer">
+                            <label for='orbitIndexD' class='my-label'>OID:</label>
+                            <input id='orbitIndexD' class='orbit-Pal' type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div id="keyLabel_n_diffuserCont">
+                        <div>
+                            <label id="keyLabel" class="my-label" for="key">Key:</label>
+                        </div>
+                        <div id="key_diffuser_cont">
+                            <label class="my-label" for="key-diffuser-option">Function:</label>
+                            <select id="key-diffuser-option">
+                                <option value="northKey">North</option>
+                                <option value="eastKey">East</option>
+                                <option value="westKey">West</option>
+                                <option value="southKey">South</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input class="main-boxes" type="text" id="key" placeholder="Enter Vigenère key" value="Gmt614">
+                </div>
+
+                <div class="buttons">
+                    <a href="#outputLabel"><button id="btnEnc" onclick="encryptText()">Encrypt</button></a>
+                    <a href="#outputLabel"><button id="btnDec" onclick="decryptText()">Decrypt</button></a>
+                </div>
+                <div id='genKey'>
+                    <button id='show_cipher_key' onclick='showExpandedKey()'>View Expanded key</button>
+                    <a href="#encrypt-section"><button id="reset" onclick="reseter()">reset</button></a>
+                </div>
+                <div>
+                    <div class="label-n-format">
+                        <div id="outputLabel"> <label class="my-label" for="output">Output:</label></div>
+                        <div class="format"><input id='format' type="checkbox" /><label class='my-label'>format output
+                            </label>
+                        </div>
+                    </div>
+                    <textarea class="main-boxes" id="output" placeholder="Ciphertext appears here ..."
+                        readonly></textarea>
+                </div>
+                <button id="copy-output" class="copy-buttons" onclick="copyTextOutput()" disabled>copy</button>
+            </div> <!--CipherEncDecContainer-->
+        </section>
+
+        <section class="container" id="key-print">
+            <h2>Print Effective Key</h2>
+            <button id="printKeyBTN" onclick="getEffectiveKey()">Print Expanded key</button>
+            <textarea class="main-boxes" id="keyprint"
+                placeholder="The Expanded key used for encryption appears here ..." readonly></textarea>
+            <button id="copy-enc-key" class="copy-buttons" onclick="copyTextEncKey()" disabled>copy</button>
+        </section>
+
+        <section class="container" id="key-expansion">
+            <h2>Key Expansion</h2>
+            <input id="genVigKeyInput" type="text" placeholder="Enter Vigenère Key">
+            <input id="keyLenL" type="number" min="1" placeholder="Length Letters">
+            <input id="keyLenD" type="number" min="1" placeholder="Length Digits">
+            <button onclick="produceExpandedKey()">Get Expanded key</button>
+            <button onclick="clearGenField()">clear</button>
+            <textarea id="expandedKeyOutput" class="main-boxes" placeholder="The Expanded key appears here ..."
+                readonly></textarea>
+            <button id="copy-gen-key" class="copy-buttons" onclick="copyTextGenKey()" disabled>copy</button>
+        </section>
+
+        <section class="container" id="cipher-enhanced">
+            <h2>NEWS Cipher Encryption</h2>
+            <div>
+                <p>
+                    We propose three enhancements to the Vigenère cipher, namely <strong>Alpha</strong>,
+                    <strong>Beta</strong>,
+                    and
+                    <strong>Gamma</strong>. These enhancements are collectively referred to as the <em>NEWS Cipher</em>.
+                    Each enhancement is briefly described below.
+                </p>
+
+                <p>
+                    <br>
+                    Let:
+                    <br><br>
+                    $P$ = plaintext <br>
+                    $G$ = diffused plaintext <br>
+                    $C$ = ciphertext <br>
+                    $K$ = Vigenère key <br>
+                    $B$ = Expanded key <br>
+                    $Diff$ = diffusion algorithm <br>
+                    $Gen$ = Key Expansion <br>
+                    $Enc$ = encryption algorithm <br>
+                    $Dec$ = decryption algorithm <br>
+                </p>
+                <details open>
+                    <summary>
+                        <h3>Vigenère Cipher</h3>
+                    </summary>
+                    <p>
+                        Before introducing our enhancements, let’s first review the classical Vigenère cipher. It is a
+                        polyalphabetic
+                        substitution cipher based on a repeating keyword. However, due to the periodic nature of the key
+                        and lack of
+                        diffusion, the cipher is vulnerable to statistical attacks.
+                    </p>
+
+
+                    <strong>Encryption:</strong>
+                    <div class="math-block">
+                        \[
+                        C = Enc(P, K),
+                        \]
+                        \[
+                        \text{where} \quad c_i = (p_i + k_i) \mod 26
+                        \]
+                    </div>
+                    <strong>Decryption:</strong>
+                    <div class="math-block">
+                        \[
+                        P = Dec(C, K),
+                        \]
+                        \[ \text{where} \quad p_i = (c_i - k_i) \mod 26
+                        \]
+                        Encryption of digits uses modulo 10.
+                    </div>
+
+                </details>
+                <details>
+                    <summary>
+                        <h3>NEWS Cipher: Alpha Enhancement</h3>
+                    </summary>
+                    <p>
+                        In the Alpha enhancement, the Vigenère key is passed into a generator to produce a non-repeating
+                        <em>Expanded
+                            key</em> $B$ of the same length as the plaintext. The plaintext is then encrypted using this
+                        key.
+                        <br><br>
+                        Like the classical Vigenère cipher, this method does not apply diffusion to the plaintext. It is
+                        similar to
+                        the Vernam cipher, except that the key is not truly random and reusable.
+                    </p>
+
+                    <strong>Encryption:</strong>
+                    <div class="math-block">
+                        \[
+                        B = Gen(K),
+                        \]
+
+                        \[ C = Enc(P, B),
+                        \]
+                        \[
+                        \text{where} \quad c_i = (p_i + b_i) \mod 26
+                        \]
+                    </div>
+                    <strong>Decryption:</strong>
+                    <div class="math-block">
+                        \[
+                        B = Gen(K),
+                        \]
+                        \[
+                        P = Dec(C, B),
+                        \]
+                        \[
+                        \text{where} \quad p_i = (c_i - b_i) \mod 26
+                        \]
+                        Encryption of digits uses modulo 10.
+                    </div>
+
+                </details>
+
+                <details>
+                    <summary>
+                        <h3>NEWS Cipher: Beta Enhancement</h3>
+                    </summary>
+                    <p>
+                        In the Beta enhancement, the plaintext is first transformed using a diffusion algorithm to
+                        produce $G$. This
+                        diffused plaintext is then encrypted using the original Vigenère key.
+                    </p>
+
+                    <strong>Encryption:</strong>
+                    <div class="math-block">
+                        \[
+                        G = Diff(P),
+                        \]
+                        \[
+                        C = Enc(G, K),
+                        \]
+                        \[
+                        \text{where} \quad c_i = (g_i + k_i) \mod 26
+                        \]
+                    </div>
+                    <strong>Decryption:</strong>
+                    <div class="math-block">
+                        \[
+                        G = Dec(C, K),
+                        \]
+                        \[
+                        \text{where} \quad g_i = (c_i - k_i) \mod 26,
+                        \]
+                        \[
+                        P = Diff^{-1}(G)
+                        \]
+                        Diffusion and digit encryption use modulo 10.
+                    </div>
+
+                </details>
+
+                <details>
+                    <summary>
+                        <h3>NEWS Cipher: Gamma Enhancement</h3>
+                    </summary>
+                    <p>
+                        The Gamma enhancement combines both Alpha and Beta. The Vigenère key is transformed into a
+                        non-repeating
+                        Expanded key $B$ of length equal to the plaintext. Simultaneously, the plaintext undergoes
+                        diffusion to form
+                        $G$. Finally, the ciphertext is obtained by encrypting $G$ with $B$.
+                    </p>
+
+                    <strong>Encryption:</strong>
+                    <div class="math-block">
+                        \[
+                        B = Gen(K), \quad G = Diff(P),
+                        \]
+                        \[ C = Enc(G, B),
+                        \]
+                        \[
+                        \text{where} \quad c_i = (g_i + b_i) \mod 26
+                        \]
+                    </div>
+                    <strong>Decryption:</strong>
+                    <div class="math-block">
+                        \[
+                        G = Dec(C, B),
+                        \]
+                        \[
+                        \text{where} \quad g_i = (c_i - b_i) \mod 26,
+                        \]
+                        \[
+                        P = Diff^{-1}(G)
+                        \]
+                    </div>
+                    Diffusion and digit encryption use modulo 10.
+                </details>
+            </div>
+        </section>
+
+        <section class="container" id="program-description">
+            <h2>Software Description</h2>
+            <div>
+                <p>
+                    This section describes the implemented features of the NEWS Ciphers.
+                </p>
+
+                <details open>
+                    <summary>
+                        <h3>Diffusion</h3>
+                    </summary>
+                    <p>
+                        In the <strong>NEWS Cipher</strong>, diffusion is enabled by default through four primary
+                        algorithms known as the
+                        <strong>NEWS functions</strong>:
+                        <a href="https://thegoodnewsproject.w3spaces.com/diffusion/north_diffusion.html"
+                            target="_blank"><strong>North</strong></a>,
+                        <a href="https://thegoodnewsproject.w3spaces.com/diffusion/east_diffusion.html"
+                            target="_blank"><strong>East</strong></a>,
+                        <a href="https://thegoodnewsproject.w3spaces.com/diffusion/west_diffusion.html"
+                            target="_blank"><strong>West</strong></a>, and
+                        <a href="https://thegoodnewsproject.w3spaces.com/diffusion/south_diffusion.html"
+                            target="_blank"><strong>South</strong></a>.
+                    </p>
+
+                    <p>
+                        Each NEWS function computes non-trivial partial solutions of a homogeneous linear Diophantine
+                        equation (HLDE) in
+                        <em>n</em> unknowns. These functions are invertible, with the exact inverse depending on the
+                        parity of the input length:
+                    </p>
+
+                    <ul>
+                        <li><strong>Even length:</strong> Inverses are given by another NEWS function (e.g., North ↔
+                            South, East ↔ West).</li>
+                        <li><strong>Odd length:</strong> Inverses are not direct NEWS functions, but <em>modified
+                                versions</em> of them:
+                            <a href="https://thegoodnewsproject.w3spaces.com/diffusion/northOdd_diffusion.html"
+                                target="_blank"><strong>NorthOdd</strong></a>,
+                            <a href="https://thegoodnewsproject.w3spaces.com/diffusion/eastOdd_diffusion.html"
+                                target="_blank"><strong>EastOdd</strong></a>,
+                            <a href="https://thegoodnewsproject.w3spaces.com/diffusion/westOdd_diffusion.html"
+                                target="_blank"><strong>WestOdd</strong></a>,
+                            and <a href="https://thegoodnewsproject.w3spaces.com/diffusion/southOdd_diffusion.html"
+                                target="_blank"><strong>SouthOdd</strong></a>.
+                        </li>
+                    </ul>
+
+                    <h4>Inverse Functions</h4>
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S/N</th>
+                                    <th>Main Function</th>
+                                    <th>Inverse (Even)</th>
+                                    <th>Inverse (Odd, Modified)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>North</td>
+                                    <td>South</td>
+                                    <td>NorthOdd</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>East</td>
+                                    <td>West</td>
+                                    <td>EastOdd</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>West</td>
+                                    <td>East</td>
+                                    <td>WestOdd</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>South</td>
+                                    <td>North</td>
+                                    <td>SouthOdd</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        For even input lengths, reversibility is achieved by another NEWS function (e.g., North is
+                        undone by South).
+                        For odd input lengths, reversibility requires the <strong>Reconstruction vector</strong> and a
+                        collision
+                        condition,
+                        which are embedded in the modified functions (NorthOdd, EastOdd, WestOdd, SouthOdd).
+                    </p>
+
+                    <p>
+                        Diffusion and its inverse can be expressed in matrix form or in compact form.
+                        The <strong>compact form</strong> is currently used for efficiency in the implementation.
+                    </p>
+
+                    <h4>Example (East Function)</h4>
+                    <p>
+                        Let <em>l</em> = plaintext length.
+                        <br><br>
+                        If <em>l</em> is even:
+                    </p>
+                    <pre>
+    G = East(P)
+    P = West(G)
+    </pre>
+                    <p>
+                        If <em>l</em> is odd:
+                    </p>
+                    <pre>
+    G′ = East(P)
+    P  = EastOdd(G′)
+    </pre>
+                    <p>
+                        Here, <em>G</em> and <em>G′</em> represent the diffused text for even and odd input lengths,
+                        respectively.
+                    </p>
+                </details>
+            </div>
+
+            <section class="section">
+                <details>
+                    <summary>
+                        <h3>Diffusion Modes</h3>
+                    </summary>
+                    <p>
+                        The <strong>diffusion modes</strong>, unlike the NEWS functions that diffuse the entire
+                        input in a single operation, achieves diffusion <em>iteratively</em>
+                        by applying any of the main or modified diffusion functions
+                        chunk by chunk until the full input is diffused.
+                    </p>
+
+                    <p>
+                        Six diffusion modes are available:
+                        <strong>OutWardMode</strong>, <strong>InWardMode</strong>,
+                        <strong>RightWardMode</strong>, <strong>RightWardReversedMode</strong>,
+                        <strong>LeftWardMode</strong>, and <strong>LeftWardReversedMode</strong>.
+                        Due to their iterative nature, these modes are generally slower than the direct NEWS functions,
+                        but they provide alternative patterns of diffusion that can be used strategically.
+                    </p>
+
+                    <h4>Operations and Reversals</h4>
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S/N</th>
+                                    <th>Operation</th>
+                                    <th>Reversed Operation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>OutWardMode</td>
+                                    <td>InWardMode</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>RightWardMode</td>
+                                    <td>RightWardReversedMode</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>LeftWardMode</td>
+                                    <td>LeftWardReversedMode</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Example (OutWardMode with North Function)</h4>
+                    <p>
+                        Let <em>l</em> = plaintext length.
+                        <br><br>
+                        If <em>l</em> is even:
+                    </p>
+                    <pre>
+    G = OutWardMode(P, North)
+    P = InWardMode(G, South)
+    </pre>
+                    <p>
+                        If <em>l</em> is odd:
+                    </p>
+                    <pre>
+    G′ = OutWardMode(P, North)
+    P  = InWardMode(G′, NorthOdd)
+    </pre>
+                    <p>
+                        Here, <em>G</em> and <em>G′</em> are the diffused outputs for even and odd input lengths,
+                        respectively,
+                        under the <strong>diffusion modes</strong>.
+                    </p>
+                    <section class="sub-section">
+                        <h4>Six Basic Diffusion Modes (Explained)</h4>
+
+                        <p>
+                            The NEWS Cipher provides six basic diffusion modes that define
+                            different directions and progression patterns for applying
+                            NEWS diffusion transformations. Each mode can operate
+                            independently as a sender-side diffusion procedure, with
+                            recovery performed using a compatible reverse mode and the
+                            corresponding inverse NEWS transformation.
+                        </p>
+
+                        <p>
+                            An important distinction is that reversing a mode's progression
+                            does not necessarily mean applying the mathematical inverse of
+                            its diffusion transformation. For example, OutWardMode and
+                            InWardMode have opposite progression patterns, but their
+                            relationship as encryption and recovery operations depends on
+                            the NEWS functions supplied to them.
+                        </p>
+
+                        <p>
+                            Implementations may operate in <strong>blockless</strong> or
+                            <strong>block-based</strong> configurations.
+                        </p>
+
+                        <section id="six-modes">
+
+                            <article>
+                                <h4>OutWardMode</h4>
+
+                                <p>
+                                    <strong>Overview:</strong> Diffusion begins at the
+                                    centre of the input and progressively expands towards
+                                    both ends.
+                                </p>
+
+                                <p>
+                                    <strong>Even <em>n</em> progression:</strong>
+                                    Processing starts with the central 2 symbols and
+                                    expands symmetrically to 4, 6, and progressively
+                                    larger even-sized sequences until the entire input
+                                    is covered.
+                                </p>
+
+                                <p>
+                                    <strong>Odd <em>n</em> progression:</strong>
+                                    Processing starts with the central 3 symbols and
+                                    expands through odd-sized sequences (3, 5, 7, ...).
+                                    The corresponding odd-dimensional NEWS functions
+                                    incorporate the required reconstruction-vector
+                                    substitution to maintain invertibility.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h4>InWardMode</h4>
+
+                                <p>
+                                    <strong>Overview:</strong> InWardMode has the
+                                    reverse progression pattern of OutWardMode.
+                                    Processing begins with the full input and progressively
+                                    moves towards the centre.
+                                </p>
+
+                                <p>
+                                    <strong>Even <em>n</em> progression:</strong>
+                                    The processed sequence progressively contracts (starting with the complete input) by
+                                    excluding outer pairs until the central 2 symbols
+                                    remain.
+                                </p>
+
+                                <p>
+                                    <strong>Odd <em>n</em> progression:</strong>
+                                    The sequence contracts through odd-sized portions
+                                    (n, ..., 7, 5, 3), ending with the central 3 symbols.
+
+                                </p>
+                            </article>
+
+                            <article>
+                                <h4>RightWardMode</h4>
+
+                                <p>
+                                    <strong>Overview:</strong> Diffusion progresses
+                                    from left to right, with the processed sequence
+                                    expanding from the beginning of the input.
+                                </p>
+
+                                <p>
+                                    <strong>Even <em>n</em> progression:</strong>
+                                    Processing begins with positions 1–2, then expands
+                                    to positions 1–4, 1–6, and so on until the entire
+                                    sequence is covered.
+                                </p>
+
+                                <p>
+                                    <strong>Odd <em>n</em> progression:</strong>
+                                    Processing begins with positions 1–3 and expands
+                                    through positions 1–5, 1–7, and so on.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h4>RightWardReversedMode</h4>
+
+                                <p>
+                                    <strong>Overview:</strong> This mode reverses the
+                                    progression pattern of RightWardMode. Processing
+                                    begins with the complete input and contracts towards
+                                    the right-hand end.
+                                </p>
+
+                                <p>
+                                    <strong>Even <em>n</em> progression:</strong>
+                                    The processed sequence progressively contracts
+                                    from the left until the final portion consists
+                                    of the last 2 symbols.
+                                </p>
+
+                                <p>
+                                    <strong>Odd <em>n</em> progression:</strong>
+                                    Processing contracts through the corresponding
+                                    odd-sized sequences until the last 3 symbols
+                                    remain.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h4>LeftWardMode</h4>
+
+                                <p>
+                                    <strong>Overview:</strong> Diffusion progresses
+                                    from right to left, expanding the processed
+                                    sequence from the end of the input towards
+                                    the beginning.
+                                </p>
+
+                                <p>
+                                    <strong>Even <em>n</em> progression:</strong>
+                                    Processing begins with the last 2 symbols,
+                                    then expands to the last 4, last 6, and
+                                    progressively larger even-sized sequences
+                                    until the entire input is covered.
+                                </p>
+
+                                <p>
+                                    <strong>Odd <em>n</em> progression:</strong>
+                                    Processing begins with the last 3 symbols
+                                    and expands through the last 5, last 7,
+                                    and so on.
+                                </p>
+                            </article>
+
+                            <article>
+                                <h4>LeftWardReversedMode</h4>
+
+                                <p>
+                                    <strong>Overview:</strong> This mode reverses
+                                    the progression pattern of LeftWardMode.
+                                    Processing begins with the complete input
+                                    and progressively contracts towards the
+                                    left-hand end.
+                                </p>
+
+                                <p>
+                                    <strong>Even <em>n</em> progression:</strong>
+                                    The processed sequence progressively contracts
+                                    from the right until the final portion consists
+                                    of the first 2 symbols.
+                                </p>
+
+                                <p>
+                                    <strong>Odd <em>n</em> progression:</strong>
+                                    Processing contracts through odd-sized sequences
+                                    until the first 3 symbols remain.
+                                </p>
+                            </article>
+
+                            <p><strong>General Notes</strong></p>
+
+                            <ul>
+                                <li>
+                                    <strong>Even dimensions:</strong> Progression
+                                    follows even-sized sequences, beginning with
+                                    2 and continuing through 4, 6, and so on.
+                                </li>
+
+                                <li>
+                                    <strong>Odd dimensions:</strong> Progression
+                                    follows odd-sized sequences, beginning with
+                                    3 and continuing through 5, 7, and so on.
+                                    The corresponding odd-dimensional NEWS functions
+                                    incorporate reconstruction-vector substitution.
+                                </li>
+
+                                <li>
+                                    <strong>Iterative processing:</strong> Each
+                                    successive stage incorporates the result of
+                                    the preceding stage, allowing diffusion effects
+                                    to accumulate across the input.
+                                </li>
+
+                                <li>
+                                    <strong>Mode reversal:</strong> Each mode has
+                                    a corresponding reverse progression pattern.
+                                    However, reversing the progression does not
+                                    automatically establish an inverse transformation.
+                                </li>
+
+                                <li>
+                                    <strong>Inverse compatibility:</strong> Recovery
+                                    requires the appropriate combination of reverse
+                                    mode and inverse NEWS function. For example,
+                                    North supplied to OutWardMode can be recovered
+                                    using South supplied to InWardMode. Depending
+                                    on the selected configuration and dimension,
+                                    North may also be supplied to InWardMode and
+                                    South to OutWardMode.
+                                </li>
+                            </ul>
+                        </section>
+                    </section>
+                </details>
+            </section>
+            <details>
+
+                <summary>
+                    <h3>Encryption/Decryption Button</h3>
+                </summary>
+                <p>
+                    Selecting the <strong>encryption</strong> radio button places the cipher in
+                    <strong>encryption</strong> mode,
+                    while selecting the <strong>decryption</strong> button switches it to <strong>decryption</strong>
+                    mode.
+                    If <strong>encryption</strong> is carried out and <strong>decryption</strong> is attempted within
+                    the same
+                    session, the program automatically loads the appropriate inverse functions to ensure correct
+                    recovery of the
+                    original input.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Input</h3>
+                </summary>
+                <p>
+                    The <strong>Input</strong> field is where users provide the text to be encrypted (plaintext) or
+                    decrypted
+                    (ciphertext). The system operates on English letters <code>[A-Z]</code> and digits
+                    <code>[0-9]</code>.
+                    Letters are processed modulo 26, while digits are processed modulo 10. If the <strong>Input</strong>
+                    combines both letters and digits, their lengths must be consistently even or odd to guarantee
+                    correct
+                    decryption. If not, users should simply add one character (letter or digit) to adjust. Letter case
+                    does not
+                    matter, since <code>A=a=0</code>, <code>B=b=1</code>, …, <code>Z=z=25</code>.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>🔑 Key (Vigenère key)</h3>
+                </summary>
+                <p>
+                    The <strong>Key (Vigenère key)</strong> field accepts the encryption key, which can consist of
+                    letters, digits, or both.
+                    The <strong>Key</strong> must align with the type of <strong>Input</strong>: if the
+                    <strong>Input</strong>
+                    is only letters, the <strong>Key</strong> must be only letters; if only digits, then only digits.
+                    For mixed <strong>Input</strong> (letters and digits), the <strong>Key</strong> must also contain
+                    both.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Expanded key</h3>
+                </summary>
+                <p>
+                    The <strong>Expanded key</strong> is a non-repeating expansion of the Vigenère key, generated using
+                    the
+                    cipher’s key expansion function. Its length always matches the plaintext length, meaning the same
+                    Vigenère
+                    key produces different <strong>Expanded keys</strong> depending on input size. This prevents key
+                    reuse across
+                    varying plaintext lengths. For large inputs, the <strong>Expanded key</strong>’s
+                    <a href="https://www.dcode.fr/index-coincidence" target="_blank">index of coincidence</a> approaches
+                    <code>1/26 ≈ 0.03846</code>, tending toward randomness.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Output</h3>
+                </summary>
+                <p>
+                    The <strong>Output</strong> field displays the result of encryption or decryption. Any non-target
+                    characters
+                    (symbols, spaces, or non-English text) from the <strong>Input</strong> remain unchanged and appear
+                    in their
+                    original order alongside the encrypted or decrypted letters and digits.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>OIL</h3>
+                </summary>
+                <p>
+                    <strong>OIL</strong> (Orbit Index for Letters) specifies the number of iterations applied to the
+                    compact form
+                    of the NEWS diffusion functions. Each iteration corresponds to a matrix exponentiation if using the
+                    matrix form.
+                    For example, <strong>OIL=1</strong> produces the first orbit, while <strong>OIL=4</strong> yields
+                    the fourth orbit.
+                    The total number of orbits is finite and depends on both input length and modulo, ranging from tens
+                    to thousands
+                    or even millions. Since higher values can impact performance, users are advised to choose values
+                    between
+                    <code>1</code> and <code>4</code>. The <strong>OIL</strong> setting also influences the
+                    <strong>Expanded key</strong> generator.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>OID</h3>
+                </summary>
+                <p>
+                    <strong>OID</strong> (Orbit Index for Digits) functions exactly like <strong>OIL</strong> but
+                    applies to digits
+                    instead of letters. The <strong>OID</strong> setting also influences the <strong>Expanded
+                        Key</strong> generator
+                    when digits are involved.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>SIL</h3>
+                </summary>
+                <p>
+                    <strong>SIL</strong> (Substitution Index for Letters) specifies which index of the output is
+                    substituted with the
+                    Reconstruction vector during diffusion for odd-length inputs. This ensures reversibility. In matrix
+                    form,
+                    <strong>SIL</strong> corresponds to a row of the skew-symmetric matrix. For odd inputs using only
+                    diffusion
+                    functions, <strong>SIL</strong> ranges from <code>0</code> to <code>n-1</code> (where <code>n</code>
+                    is the input
+                    length). When using diffusion mode functions with odd-length inputs, <strong>SIL</strong> must be
+                    chosen carefully—
+                    e.g., <code>0,1,2</code> for odd length input.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>SID</h3>
+                </summary>
+                <p>
+                    <strong>SID</strong> (Substitution Index for Digits) is the digit-based equivalent of
+                    <strong>SIL</strong> and is
+                    only relevant when the input length in digits is odd.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Format Output</h3>
+                </summary>
+                <p>
+                    When enabled, <strong>Format Output</strong> ensures that the output preserves the original input
+                    formatting
+                    (spaces, line breaks, etc.). When disabled, only English letters <code>[A-Z]</code> and or digits
+                    <code>[0-9]</code> appears in the output, producing a compact result.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Print Effective Key</h3>
+                </summary>
+                <p>
+                    <strong>Print Effective Key</strong> allows users to view and copy the exact key used in
+                    the encryption
+                    or decryption process. The printed key depends on whether the base Vigenère cipher or the enhanced
+                    <strong>NEWS Cipher</strong> is in use, enabling further analysis and study of the key’s
+                    structure.
+                </p>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Key Expansion</h3>
+                </summary>
+                <p>
+                    The <strong>Key Expansion</strong> transforms a given Vigenère key into a non-repeating
+                    <strong>Expanded key</strong>, exhibiting the
+                    <a href="https://en.m.wikipedia.org/wiki/Avalanche_effect" target="_blank">avalanche effect</a>. A
+                    slight change
+                    in the Vigenère key results in a drastically different <strong>Expanded key</strong>. The
+                    <strong>Key Expansion</strong> works for letters, digits, or both, and its output is influenced by
+                    the
+                    <strong>OIL</strong> (for letters) or <strong>OID</strong> (for digits) values.
+                </p>
+            </details>
+        </section>
+        <section class="container" id="analysis-metric">
+
+            <h2>Cryptanalysis of the Proposed Cipher</h2>
+            <p>
+                This section reviews common cryptanalytic techniques and shows how the Vigenère cipher is vulnerable to
+                them—followed by how the NEWS Cipher (Alpha, Beta, and Gamma) resists these attacks. You are
+                encouraged to
+                test these metrics using below external tools to see the contrast in action.
+            </p>
+
+            <details open>
+                <summary>
+                    <h3>Index of Coincidence</h3>
+                </summary>
+                <p>
+                    <a href="https://en.m.wikipedia.org/wiki/Index_of_coincidence" target="_blank">Index of Coincidence
+                        (IC)</a>
+                    measures the probability that two randomly selected letters in a text are identical. A high IC
+                    (~0.065) suggests
+                    structured text (like English); a low IC (~0.0385) suggests randomness.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> The Vigenère cipher, especially with short keys, exhibits IC
+                            values closer
+                            to English plaintext, revealing patterns that enable key length estimation and frequency
+                            analysis.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Alpha:</strong> Uses a non-repeating key, lowering IC toward
+                                    randomness.</li>
+                                <li><strong>Beta:</strong> Diffuses plaintext with matrix transformations, disrupting
+                                    letter patterns even
+                                    with periodic keys.</li>
+                                <li><strong>Gamma:</strong> Combines both methods, achieving IC values near 0.0385
+                                    (e.g., IC = 0.03845 for
+                                    12,418-character ciphertext).</li>
+                            </ul>
+                            Test here: <a href="https://www.dcode.fr/index-coincidence" target="_blank">dCode IC
+                                calculator</a>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Friedman Test</h3>
+                </summary>
+                <p>
+                    <a href="https://planetcalc.com/7956/" target="_blank">Friedman’s test</a> estimates key length
+                    using IC. It
+                    assumes the key is periodic.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> The Vigenère cipher’s repeating key causes periodic IC peaks
+                            that allow
+                            Friedman’s test to reliably approximate the key length.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Alpha & Gamma:</strong> Use non-repeating keys. As such, the estimated key
+                                    length is either
+                                    incorrect or infinite.</li>
+                                <li><strong>Beta:</strong> Even with a repeating key, matrix diffusion breaks the
+                                    ciphertext's periodicity,
+                                    confusing the test.</li>
+                            </ul>
+                            Test here: <a href="https://planetcalc.com/7956/" target="_blank">Friedman test</a>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Kasiski Examination</h3>
+                </summary>
+                <p>
+                    <a href="https://en.m.wikipedia.org/wiki/Kasiski_examination" target="_blank">Kasiski
+                        examination</a> finds
+                    repeated patterns in ciphertext that correspond to repeated key usage.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> The Vigenère cipher with repeated keys creates recurring
+                            ciphertext segments
+                            when the same plaintext and key parts align—making key length discovery trivial.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Alpha & Gamma:</strong> The key never repeats, so no periodic ciphertext
+                                    fragments appear.</li>
+                                <li><strong>Beta:</strong> The plaintext is diffused before encryption, destroying
+                                    repeated segments even
+                                    with periodic keys.</li>
+                            </ul>
+                            Try it: <a href="https://planetcalc.com/8550/" target="_blank">Kasiski Tool</a>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Autocorrelation (Key Repetition Test)</h3>
+                </summary>
+                <p>
+                    <a href="https://legacy.cryptool.org/en/cto/autocorrelation" target="_blank">Autocorrelation</a>
+                    detects repeating
+                    keys by sliding the ciphertext over itself and comparing matching characters.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> The Vigenère cipher shows autocorrelation peaks at multiples
+                            of the key
+                            length due to periodic encryption.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Alpha & Gamma:</strong> Since the key is non-repeating, autocorrelation is
+                                    flat—no peaks appear.
+                                </li>
+                                <li><strong>Beta:</strong> Matrix-based plaintext diffusion ensures even repeated keys
+                                    don’t generate
+                                    repeating ciphertext patterns.</li>
+                            </ul>
+                            Try autocorrelation: <a href="https://legacy.cryptool.org/en/cto/autocorrelation"
+                                target="_blank">Crypto Tool
+                                Online</a>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Mutual Index of Coincidence (MIC)</h3>
+                </summary>
+                <p>
+                    MIC assumes periodicity and compares IC across multiple ciphertext columns, each encrypted with the
+                    same key
+                    letter.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> The Vigenère cipher’s periodic key allows the ciphertext to
+                            be split into
+                            parts, each cracked via frequency analysis.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Alpha & Gamma:</strong> Since no key character repeats in the same position,
+                                    MIC-based splitting
+                                    fails.</li>
+                                <li><strong>Beta:</strong> Even with repetition, the diffusion ensures different
+                                    statistics across segments.
+                                </li>
+                            </ul>
+                            Explore: <a href="https://cryptii.com/pipes/frequency-analysis" target="_blank">Cryptii
+                                Frequency Analyzer</a>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Chi-Squared Test</h3>
+                </summary>
+                <p>
+                    <a href="http://practicalcryptography.com/cryptanalysis/text-characterisation/chi-squared-statistic/"
+                        target="_blank">Chi-squared</a> tests how close the letter frequencies in ciphertext are to
+                    expected English
+                    frequencies.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> In Vigenère, when ciphertext is split by key length, each
+                            segment often
+                            retains frequency profiles similar to shifted English, making it easy to break.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Alpha:</strong> non-repeating key disrupts frequency profiles.</li>
+                                <li><strong>Beta & Gamma:</strong> Matrix diffusion destroys language-dependent
+                                    structure—no English
+                                    frequency remains.</li>
+                            </ul>
+                            Try it: <a
+                                href="http://practicalcryptography.com/cryptanalysis/text-characterisation/chi-squared-statistic/"
+                                target="_blank">Practicalcryptography.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Entropy</h3>
+                </summary>
+                <p>
+                    <a href="https://planetcalc.com/2476/" target="_blank">Entropy</a> measures randomness in a text.
+                    Higher entropy
+                    suggests better security.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> Vigenère ciphertexts with short keys often have entropy in
+                            the 4.1–4.5 range,
+                            revealing non-randomness.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Gamma:</strong> Our tests show entropy ≈ 4.88—comparable to random text.
+                                </li>
+                                <li><strong>Beta:</strong> Diffusion increases entropy even without key enhancements.
+                                </li>
+                                <li><strong>Alpha:</strong> Slight improvement due to non-repeating key, though less
+                                    than
+                                    Beta or Gamma.</li>
+                            </ul>
+                            Test here: <a href="https://planetcalc.com/2476/" target="_blank">Entropy Calculator</a>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Avalanche Effect</h3>
+                </summary>
+                <p>
+                    <a href="https://en.wikipedia.org/wiki/Avalanche_effect" target="_blank">Avalanche Effect</a> refers
+                    to the
+                    phenomenon where a small change in input causes large changes in output—important for resisting
+                    differential
+                    cryptanalysis.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> In Vigenère, changing a single letter in the plaintext
+                            affects only the
+                            corresponding ciphertext character—no avalanche effect.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Beta & Gamma:</strong> Diffusion ensures each input symbol affects nearly
+                                    all output symbols.</li>
+                                <li><strong>Alpha:</strong> Less impact here since it lacks diffusion, though the
+                                    non-repeating key slightly
+                                    randomizes output.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>Diffusion Test (No Encryption)</h3>
+                </summary>
+                <p>
+                    To isolate the diffusion effect, encrypt with a key of all "A"s (e.g., "AAAAAA"). Since "A"
+                    corresponds to 0, no
+                    Vigenère shift occurs—only diffusion remains.
+                </p>
+                <div>
+                    <ul>
+                        <li><strong>Vulnerability:</strong> Vigenère without a key does nothing; plaintext remains
+                            unchanged.</li>
+                        <li><strong>NEWS Cipher Defense:</strong>
+                            <ul>
+                                <li><strong>Beta & Gamma:</strong> Still produce transformed text due to standalone
+                                    diffusion.</li>
+                            </ul>
+                            Try this with tools like: <a href="https://cryptii.com/pipes/caesar-cipher"
+                                target="_blank">Cryptii Caesar
+                                Cipher</a> (use shift = 0)
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <h3>📊 Frequency Graph Analysis</h3>
+                </summary>
+                <p>
+                    One useful way to compare classical <strong>Vigenère</strong> encryption with the
+                    <strong>NEWS Cipher</strong> is through frequency graph analysis.
+                    While <strong>Vigenère</strong> ciphertext still shows visible peaks and valleys that
+                    reflect underlying language structure, the <strong>NEWS Cipher</strong> produces
+                    a much flatter frequency distribution, closer to random noise.
+                </p>
+                <p>
+                    This flatness demonstrates the cipher’s stronger resistance to frequency analysis attacks,
+                    as patterns that normally reveal language characteristics are effectively suppressed.
+                </p>
+                <p>
+                    For best results, use a <strong>sizable English plaintext</strong> with an
+                    <a href="https://www.dcode.fr/index-coincidence" target="_blank">
+                        <strong>Index of Coincidence</strong>
+                    </a>
+                    close to that of standard English (~0.065).
+                    This ensures that the comparison between Vigenère and NEWS Ciphertexts
+                    clearly shows the contrast in frequency patterns.
+                </p>
+                <p>
+                    🔗 Try it yourself here:
+                    <a href="https://legacy.cryptool.org/en/cto/frequency-analysis" target="_blank">
+                        Frequency Graph Tool
+                    </a>
+                </p>
+            </details>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 NEWS Cipher Alphabets. All rights reserved.</p>
+            <p id="author">Author: Abdullahi Isah</p>
+            <a href="mailto:isahabdullahi50@gmail.com"><i class="fas fa-envelope"></i>Email</a>
+        </div>
+
+
+        <details class="about-container" open="false">
+            <summary>About NEWS Cipher Alphabets</summary>
+
+            <section id="about" class="about-content">
+                <h2>About NEWS Cipher Alphabets</h2>
+
+                <p>
+                    <strong>NEWS Cipher Alphabets</strong> is a symmetric encryption
+                    project built around a mathematical framework for reversible
+                    transformations. It combines an extended Vigenère-style
+                    encryption structure with NEWS-based diffusion and
+                    non-repeating key expansion.
+                </p>
+
+                <p>
+                    At its mathematical core are four directional functions:
+                    <strong>North, East, West, and South (NEWS)</strong>, derived
+                    from Homogeneous Linear Diophantine Equations (HLDEs).
+                    These functions provide a structured approach to reversible
+                    modular diffusion, allowing changes in one part of the input
+                    to propagate across the transformed sequence.
+                </p>
+
+
+                <h3>Core Components</h3>
+
+                <ul>
+                    <li>
+                        <strong>NEWS Diffusion:</strong>
+                        Four directional transformations that provide
+                        reversible modular diffusion.
+                    </li>
+                    <li>
+                        <strong>NEWS Modes:</strong>
+                        Alternative diffusion arrangements that extend the
+                        flexibility of the transformation process.
+                    </li>
+                    <li>
+                        <strong>Non-Repeating Key Expansion:</strong>
+                        A key-generation mechanism designed to extend the
+                        encryption key without relying on conventional
+                        periodic repetition.
+                    </li>
+                    <li>
+                        <strong>Alphabet and Digit Support:</strong>
+                        The current implementation supports the 26-letter English
+                        alphabet using modulo 26 arithmetic and decimal digits
+                        (0–9) using modulo 10 arithmetic. Future implementations
+                        are intended to extend support to alphabets and character
+                        systems used by other written languages.
+                    </li>
+                </ul>
+
+                <h3>Mathematical Foundation</h3>
+
+                <p>
+                    The NEWS framework is based on structured transformations
+                    whose mathematical properties support reversibility
+                    modulo arbitrary positive integers. Its formulation
+                    also enables compact recurrence-based computation as
+                    an alternative to direct matrix multiplication.
+                </p>
+
+                <h3>Project Objectives</h3>
+
+                <p>
+                    This project explores the application of number theory,
+                    linear algebra, and modular arithmetic to symmetric
+                    encryption. It also provides a practical environment
+                    for examining the relationship between mathematical
+                    structures and computational implementations.
+                </p>
+
+                <p>
+                    NEWS Cipher Alphabets is an ongoing research and
+                    development project. Its mathematical framework and
+                    computational implementations continue to evolve.
+                </p>
+            </section>
+        </details>
+    </footer>
+
+    <!-- Font Awesome CDN -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- Vigenére cipher script -->
+    <script src="scripts/myVigenere/cipherVigenereScript.js"></script>
+    <!-- NEWS Cipher script -->
+    <script src="scripts/myNEWSCipher/myNEWSCipher.js"></script>
+    <!-- helper functions -->
+    <!--<script src="scripts/helper_functions/helperFunctions.js"></script>-->
+    <!-- NEWS diffusion functions scripts -->
+    <script src="scripts/news_diffusion_functions/northDiffusion.js"></script>
+    <script src="scripts/news_diffusion_functions/northOddDiffusion.js"></script>
+    <script src="scripts/news_diffusion_functions/eastDiffusion.js"></script>
+    <script src="scripts/news_diffusion_functions/eastOddDiffusion.js"></script>
+    <script src="scripts/news_diffusion_functions/westDiffusion.js"></script>
+    <script src="scripts/news_diffusion_functions/westOddDiffusion.js"></script>
+    <script src="scripts/news_diffusion_functions/southDiffusion.js"></script>
+    <script src="scripts/news_diffusion_functions/southOddDiffusion.js"></script>
+
+    <script>
+        document.getElementById("select_cipher").selectedIndex = 2;
+
+        // global variable initialization
+        let _SubstitutionIndex = 0;
+        let orbitIndex = 1;
+
+        let formatState = false;
+
+        let encryptedLetters = '';
+        let encryptedDigits = '';
+
+        let decryptedDigits = '';
+        let undiffusedLetters = '';
+        let undiffusedDigits = '';
+
+        let encryptClick;
+        let decryptClick;
+
+        let newsDiffusionModeOption = document.getElementById('news_diffusion_mode_option');
+        let newsDiffusionOption = document.getElementById('news_diffusion_option');
+
+        let input = document.getElementById("input").value.trim();
+        let output = document.getElementById("output").value;
+        let key = document.getElementById("key").value.trim();
+        let letters = "";
+        let digits = "";
+        let lettersKey;
+        let digitsKey;
+        let lettersLen = 0;
+        let digitsLen = 0;
+
+        let _SIL = document.getElementById('_SubstitutionIndexL');
+        let _SID = document.getElementById('_SubstitutionIndexD');
+
+        if (containsLetter(input) || containsDigit(input)) {
+            if (containsLetter(input)) {
+                lettersLen = getLetters(input).length;
+            }
+            if (containsDigit(input)) {
+                digitsLen = getDigits(input).length;
+            }
+            // let input_change = document.getElementById("input");
+            // input_change.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        document.getElementById("lettersLen").innerText = "Letters length = " + lettersLen + ",  ";
+        document.getElementById("digitsLen").innerText = "Digits length = " + digitsLen;
+
+        document.getElementById("btnDec").disabled = true;
+        document.getElementById("printKeyBTN").disabled = true;
+        document.getElementById("show_cipher_key").disabled = false;
+        document.getElementById("_SILcontainer").style.visibility = "hidden";
+        document.getElementById("_SIDcontainer").style.visibility = "hidden";
+        //  let select_cipher = document.getElementById("select_cipher"); 
+        // if(select_cipher.value==="alpha"||select_cipher.value==="classical_Vigenere"){
+        showIndexesL(true);
+        showIndexesD(true);
+
+        // }
+        let myKey = document.getElementById("key");
+        myKey.addEventListener("change", () => {
+            document.getElementById("output").value = "";
+            if (myKey.value !== "") {
+                if (containsLetter(myKey.value) || containsDigit(myKey.value)) {
+                    document.getElementById("show_cipher_key").disabled = false;
+                } else {
+                    document.getElementById("show_cipher_key").disabled = true;
+                }
+            } else {
+                document.getElementById("show_cipher_key").disabled = true;
+            }
+
+        });
+
+        let encOption = document.getElementById("encRadio");
+
+        encOption.addEventListener("click", function () {
+            document.getElementById("input").placeholder = "Enter plaintext";
+            document.getElementById("output").placeholder = "Ciphertext appears here ...";
+
+            if (encOption.checked == true) {
+                newsDiffusionModeOption.checked = false;
+                document.getElementById("mySelectMode").disabled = true;
+                document.getElementById("mySelectMode").selectedIndex = 0;
+                document.getElementById("mySelectFunc").selectedIndex = 0;
+                document.getElementById("btnEnc").disabled = false;
+                document.getElementById("btnDec").disabled = true;
+                let diffOptionState = document.getElementById('news_diffusion_option').checked;
+                if (diffOptionState == true) {
+                    document.getElementById("keyprint").placeholder = "The Expanded key used for encryption appears here ...";
+                } else {
+                    document.getElementById("keyprint").placeholder = "The Vigenère key used for encryption appears here ...";
+                }
+            }
+        });
+
+        let decOption = document.getElementById("decRadio");
+
+        decOption.addEventListener("click", function () {
+
+            document.getElementById("input").placeholder = "Enter ciphertext";
+            document.getElementById("output").placeholder = "Plaintext appears here ...";
+
+            if (decOption.checked == true) {
+                decryptionSetup();
+                let output = document.getElementById("output").value;
+                if (output !== "") {
+                    document.getElementById("input").value = output;
+                    document.getElementById("output").value = "";
+
+                }
+                let diffOptionState = document.getElementById('news_diffusion_option').checked;
+                if (diffOptionState == true) {
+                    document.getElementById("keyprint").placeholder = "The Expanded key used for decryption appears here ...";
+                } else {
+                    document.getElementById("keyprint").placeholder = "The Vigenère key used for decryption appears here ...";
+                }
+                document.getElementById("btnEnc").disabled = true;
+                document.getElementById("btnDec").disabled = false;
+            }
+        });
+
+        let myFormat = document.getElementById('format');
+        myFormat.addEventListener("click", function () {
+            let input = document.getElementById('input').value;
+            let key = document.getElementById('key').value;
+            let formatChecked = myFormat.checked;
+            if (input !== "" && key !== "") {
+                if (formatChecked == false) {
+                    formatState = false;
+                    if (encryptClick == true) {
+                        if (newsDiffusionOption.checked == true) {
+                            document.getElementById("output").value = format(encryptedLetters, encryptedDigits);
+                        } else {
+                            document.getElementById("output").value = format(encryptedLetters, encryptedDigits);
+                        }
+                    } else if (decryptClick == true) {
+                        if (newsDiffusionOption.checked) {
+                            document.getElementById("output").value = format(undiffusedLetters, undiffusedDigits);
+                        } else {
+                            document.getElementById("output").value = format(decryptedLetters, decryptedDigits);
+                        }
+                    }
+                } else {
+                    formatState = true;
+                    if (encryptClick == true) {
+                        if (newsDiffusionOption.checked) {
+                            document.getElementById("output").value = format(encryptedLetters, encryptedDigits);
+                        } else {
+                            document.getElementById("output").value = format(encryptedLetters, encryptedDigits);
+                        }
+                    } else if (decryptClick == true) {
+                        if (newsDiffusionOption.checked) {
+                            document.getElementById("output").value = format(undiffusedLetters, undiffusedDigits);
+                        } else {
+                            document.getElementById("output").value = format(decryptedLetters, decryptedDigits);
+                        }
+                    }
+                }
+            }
+        });
+
+        let inputChange = document.getElementById("input");
+        inputChange.addEventListener("input", function () {
+            document.getElementById("lettersLen").innerText = "Letters length = 0";
+            document.getElementById("digitsLen").innerText = "Digits length = 0";
+            input = inputChange.value;
+            if (containsLetter(input)) {
+                letters = getLetters(input);
+            }
+
+            if (containsDigit(input)) {
+                digits = getDigits(input);
+            }
+
+            if (inputChange.value != "") {
+                if (!containsLetter(input) && !containsDigit(input)) {
+                    alert("The text you provided does not contain letters [A-Z], [a-z] or digits [0-9]");
+                    return;
+                }
+            }
+
+            lettersLen = letters.length;
+            digitsLen = digits.length;
+
+            let diff_orbit_inputs = document.getElementById("diff-orbit-inputs");
+
+            let select_cipher = document.getElementById("select_cipher");
+            let selected_cipher = select_cipher.value;
+
+            hideIndexesL(true);
+            hideIndexesD(true);
+
+            let orbitIndexL = document.getElementById("orbitIndexL");
+
+            let orbitIndexD = document.getElementById("orbitIndexD");
+
+            if (containsLetter(input)) {
+
+                // cipher check
+                if (selected_cipher === "gamma" || selected_cipher === "beta") {
+                    // showIndexesL(false);
+                    if (lettersLen % 2 == 1) {
+                        _SIL.value = 0;
+                        _SIL.max = lettersLen - 1;
+                        showIndexesL(true);
+                    }
+
+                    if (lettersLen % 2 == 0 && lettersLen != 0) {
+                        showIndexesL(false);
+                    }
+
+                    document.getElementById("_OILcontainer").style.visibility = "visible";
+                    orbitIndexL.value = 1;
+
+                }    // selected cipher
+
+            } else if (!containsLetter(input)) {
+                hideIndexesL(true);
+                lettersLen = 0;
+            }// contains letter    
+
+            if (containsDigit(input)) {
+
+
+                if (selected_cipher === "gamma" || selected_cipher === "beta") {
+                    // showIndexesD(false);
+                    if (digitsLen % 2 == 1) {
+                        _SID.value = 0;
+                        _SID.max = digitsLen - 1;
+                        showIndexesD(true);
+                    }
+
+                    if (digitsLen % 2 == 0 && digitsLen != 0) {
+                        showIndexesD(false);
+                    }
+                    document.getElementById("_OIDcontainer").style.visibility = "visible";
+                    orbitIndexD.value = 1;
+
+                }
+            } else if (!containsDigit(input)) {
+                hideIndexesD(true);
+                digitsLen = 0;
+            }// contains digit    
+
+            if (!containsLetter(input) && !containsDigit(input)) {
+                hideIndexesL(true);
+                hideIndexesD(true);
+            }
+
+            document.getElementById("lettersLen").innerText = "Letters length = " + lettersLen + ",  ";
+            document.getElementById("digitsLen").innerText = "Digits length = " + digitsLen;
+
+            document.getElementById("copy-output").disabled = false;
+
+            let outputVal = document.getElementById('output').value;
+            if (outputVal != "") {
+                document.getElementById('output').value = '';
+            }
+        });
+
+        checkedImplementation = newsDiffusionModeOption.checked;
+        let checkedNEWS = newsDiffusionOption.checked;
+        document.getElementById("mySelectMode").disabled = true;
+        //implementation checkbox click event    
+        newsDiffusionModeOption.addEventListener('change', function () {
+            let impchecked = newsDiffusionModeOption.checked;
+            if (impchecked == false) {
+                checkedImplementation = false;
+                document.getElementById("mySelectMode").selectedIndex = 0;
+                document.getElementById("mySelectMode").disabled = true;
+                if (lettersLen % 2 == 1) {
+                    _SIL.value = 0;
+                    _SIL.max = lettersLen - 1;
+                }
+                if (digitsLen % 2 == 1) {
+                    _SID.value = 0;
+                    _SID.max = digitsLen - 1;
+                }
+            } else if (impchecked == true) {
+                checkedImplementation = true;
+                document.getElementById("mySelectMode").disabled = false;
+                // letters
+                _SIL.value = 0;
+                _SIL.max = 0;
+                // digits
+                _SID.value = 0;
+                _SID.max = 0;
+            }
+        });// implementation option checkbox click event
+
+        // diffusion option checkbox change event
+        newsDiffusionOption.addEventListener("change", function () {
+            let inputVal = document.getElementById("input").value;
+            if (inputVal === '') {
+                document.getElementById("_SILcontainer").style.display = "none";
+                document.getElementById("_SIDcontainer").style.display = "none";
+            }
+            document.getElementById("keyprint").value = "";
+            let dchecked = newsDiffusionOption.checked;
+            if (dchecked === false) {
+                checkedNEWS = false;
+                document.getElementById("output").value = "";
+                document.getElementById("diff-orbit-inputs").style.height = 0;
+                document.getElementById("diff-orbit-inputs").style.visibility = 'hidden';
+                document.getElementById("mySelectFunc").selectedIndex = 0;
+                document.getElementById("mySelectFunc").disabled = true;
+                document.getElementById("mySelectMode").selectedIndex = 0;
+                document.getElementById("mySelectMode").disabled = true;
+                document.getElementById('news_diffusion_mode_option').checked = false;
+                document.getElementById('news_diffusion_mode_option').disabled = true;
+
+                let select_cipher = document.getElementById("select_cipher");
+                if (select_cipher.value == "classical_Vigenere") {
+                    document.getElementById('cipher_type').innerText = 'Vigenère Cipher';
+                    document.getElementById('printKeyBTN').innerText = 'Print Vigenère key';
+                    document.getElementById('show_cipher_key').textContent = 'View Vigenère key';
+                } else if (select_cipher.value == "alpha") {
+                    document.getElementById('cipher_type').innerText = 'NEWS Cipher: Alpha';
+                    document.getElementById('printKeyBTN').innerText = 'Print Expanded key';
+                    document.getElementById('show_cipher_key').textContent = 'View Expanded key';
+                }
+
+                let encOptionState = document.getElementById("encRadio").checked;
+                let decOptionState = document.getElementById("decRadio").checked;
+
+                if (select_cipher.value === "alpha") {
+                    if (encOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Expanded key used for encryption appears here ...";
+                    } else if (decOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Expanded key used for decryption appears here ...";
+                    }
+                }
+
+                if (select_cipher.value === "classical_Vigenere") {
+                    if (encOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Vigenère key used for encryption appears here ...";
+                    } else if (decOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Vigenère key used for decryption appears here ...";
+                    }
+                }
+            } else if (dchecked === true) {
+                checkedNEWS = true;
+
+                if (lettersLen % 2 == 1 && lettersLen != 0) {
+                    document.getElementById("_SILcontainer").style.visibility = "visible";
+                }
+
+                if (digitsLen % 2 == 1 && digitsLen != 0) {
+                    document.getElementById("_SIDcontainer").style.visibility = "visible";
+                }
+
+                document.getElementById("output").value = "";
+                document.getElementById("diff-orbit-inputs").style.height = 'auto';
+                document.getElementById("diff-orbit-inputs").style.visibility = 'visible';
+
+                document.getElementById("mySelectFunc").disabled = false;
+                document.getElementById('news_diffusion_mode_option').disabled = false;
+
+                let select_cipher = document.getElementById("select_cipher");
+                if (select_cipher.value === "gamma") {
+                    document.getElementById('cipher_type').innerText = 'NEWS Cipher: Gamma';
+                    document.getElementById('printKeyBTN').innerText = 'Print Expanded key';
+                    document.getElementById('show_cipher_key').textContent = 'View Expanded key';
+                } else if (select_cipher.value === "beta") {
+                    document.getElementById('cipher_type').innerText = 'NEWS Cipher: Beta';
+                    document.getElementById('printKeyBTN').innerText = 'Print Vigenère key';
+                    document.getElementById('show_cipher_key').textContent = 'View Vigenère key';
+                }
+
+                let encOptionState = document.getElementById("encRadio").checked;
+                let decOptionState = document.getElementById("decRadio").checked;
+
+                if (select_cipher.value == "beta") {
+                    if (encOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Vigenère key used for encryption appears here ...";
+                    } else if (decOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Vigenère key used for decryption appears here ...";
+                    }
+                }
+
+                if (select_cipher.value == "gamma") {
+                    if (encOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Expanded key used for encryption appears here ...";
+                    } else if (decOptionState === true) {
+                        document.getElementById("keyprint").placeholder = "The Expanded key used for decryption appears here ...";
+                    }
+                }
+            }
+
+        });// diffusion option checkbox click event
+
+        function copyTextOutput() {
+            const text = document.getElementById("output").value;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied the text!");
+            }).catch(err => {
+                console.error("Failed to copy: ", err);
+            });
+        }
+        function copyTextEncKey() {
+            const text = document.getElementById("keyprint").value;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied the key!");
+            }).catch(err => {
+                console.error("Failed to copy: ", err);
+            });
+        }
+
+        function copyTextGenKey() {
+            const text = document.getElementById("expandedKeyOutput").value;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied the key!");
+            }).catch(err => {
+                console.error("Failed to copy: ", err);
+            });
+        }
+
+        function canToggle() {
+            if (select_cipher == "gamma" || select_cipher == "beta") {
+                return false;
+            }
+        }
+
+        // prevent diffusion checkbox toggle
+        newsDiffusionOption.addEventListener("click", function (e) {
+            if (!canToggle()) {
+                e.preventDefault();
+                //newsDiffusionOption.checked = !newsDiffusionOption.checked;
+            }
+        });
+
+        // Cipher selection
+        let select_cipher = document.getElementById("select_cipher");
+        select_cipher.addEventListener("change", () => {
+            document.getElementById("encRadio").checked = true;
+            let input_change = document.getElementById("input");
+            let selected_cipher = select_cipher.value;
+
+            if (selected_cipher === "alpha") {
+
+                newsDiffusionOption.checked = false;
+                newsDiffusionOption.dispatchEvent(new Event("change", { bubbles: true }));
+                hideDiffusion();
+
+                enableKeyDiffuser();
+                input_change.dispatchEvent(new Event("input", { bubbles: true }));
+
+            } else if (selected_cipher === "beta") {
+
+                newsDiffusionOption.checked = true;
+                newsDiffusionOption.dispatchEvent(new Event("change", { bubbles: true }));
+                newsDiffusionModeOption.checked = false;
+                newsDiffusionModeOption.dispatchEvent(new Event("change", { bubbles: true }));
+                showDiffusion();
+                disableKeyDiffuser();
+                input_change.dispatchEvent(new Event("input", { bubbles: true }));
+
+            } else if (selected_cipher === "gamma") {
+
+                newsDiffusionOption.checked = true;
+                newsDiffusionOption.dispatchEvent(new Event("change", { bubbles: true }));
+                newsDiffusionModeOption.checked = false;
+                newsDiffusionModeOption.dispatchEvent(new Event("change", { bubbles: true }));
+                showDiffusion();
+                enableKeyDiffuser();
+                input_change.dispatchEvent(new Event("input", { bubbles: true }));
+
+            } else if (selected_cipher === "classical_Vigenere") {
+
+                newsDiffusionOption.checked = false;
+                newsDiffusionOption.dispatchEvent(new Event("change", { bubbles: true }));
+                hideDiffusion();
+                disableKeyDiffuser();
+                input_change.dispatchEvent(new Event("input", { bubbles: true }));
+
+            }
+        });
+
+
+        let orbitIndexL = document.getElementById('orbitIndexL').value;
+        let _SubstitutionIndexL = document.getElementById('_SubstitutionIndexL').value;
+        let orbitIndexD = document.getElementById('orbitIndexD').value;
+        let _SubstitutionIndexD = document.getElementById('_SubstitutionIndexD').value;
+
+        function decryptionSetup() {
+            let dchecked = document.getElementById('news_diffusion_option').checked;
+            let impchecked = document.getElementById('news_diffusion_mode_option').checked;
+            let encDiff = document.getElementById("mySelectFunc").selectedIndex;
+            if (dchecked == true && encryptClick == true) {
+                if (encDiff == 0) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 1;
+                    } else {
+                        document.getElementById("mySelectFunc").selectedIndex = 2;
+                    }
+                } else if (encDiff == 1) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 0;
+                    }
+                } else if (encDiff == 2) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 3;
+                    } else {
+                        document.getElementById("mySelectFunc").selectedIndex = 0;
+                    }
+                } else if (encDiff == 3) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 2;
+                    }
+                } else if (encDiff == 4) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 5;
+                    } else {
+                        document.getElementById("mySelectFunc").selectedIndex = 6;
+                    }
+                } else if (encDiff == 5) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 4;
+                    }
+                } else if (encDiff == 6) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 7;
+                    } else {
+                        document.getElementById("mySelectFunc").selectedIndex = 4;
+                    }
+                } else if (encDiff == 7) {
+                    if (lettersLen % 2 == 1 || digitsLen % 2 == 1) {
+                        document.getElementById("mySelectFunc").selectedIndex = 6;
+                    }
+                }
+            }
+            let encMode = document.getElementById("mySelectMode").selectedIndex;
+            if (impchecked == true && encryptClick == true) {
+                if (encMode == 0) {
+                    document.getElementById("mySelectMode").selectedIndex = 1;
+                } else if (encMode == 1) {
+                    document.getElementById("mySelectMode").selectedIndex = 0;
+                } else if (encMode == 2) {
+                    document.getElementById("mySelectMode").selectedIndex = 3;
+                } else if (encMode == 3) {
+                    document.getElementById("mySelectMode").selectedIndex = 2;
+                } else if (encMode == 4) {
+                    document.getElementById("mySelectMode").selectedIndex = 5;
+                } else if (encMode == 5) {
+                    document.getElementById("mySelectMode").selectedIndex = 4;
+                }
+            }
+
+        } // decryptionSetup()
+
+        // Encryption function
+        function encryptText() {
+
+            encryptClick = true;
+            decryptClick = false;
+            // NEWS Cipher Encryption using the NEWS functions and its implementations
+            document.getElementById("keyprint").value = "";
+            let dchecked = document.getElementById('news_diffusion_option').checked;
+            let impchecked = document.getElementById('news_diffusion_mode_option').checked;
+            let keyL = "";
+            let keyD = "";
+            input = document.getElementById("input").value.trim();
+            key = document.getElementById("key").value.trim();
+            if (containsLetter(key)) {
+                keyL = getLetters(key).toUpperCase();
+            }
+            if (containsDigit(key)) {
+                keyD = getDigits(key);
+            }
+            document.getElementById("key").value = keyL + keyD;
+
+            if (!input || !key) {
+                alert("Please enter both message and key.");
+                return;
+            }
+
+
+            if (dchecked == true || impchecked == true) {
+                // global variables
+
+                if (containsLetter(input) || containsLetter(key)) {
+
+                    let lettersPln = '';
+                    let diffusedLetters = '';
+
+                    // plaintext letter and key match check
+                    if (containsLetter(input) === false && containsLetter(key)) {
+                        alert("Provide plaintext in letter(s) to encrypt with given key in letter(s) or remove the key in letter(s) to continue");
+                        return;
+                    }
+
+                    if (containsLetter(key) == false && containsLetter(input)) {
+                        alert("Provide key in letter(s) to encrypt plaintext in letter(s) or remove the plaintext in letter(s) to continue");
+                        return;
+                    }
+
+                    // plaintext digits and key match check
+                    if (containsDigit(input) === false && containsDigit(key)) {
+                        alert("Provide plaintext in digit(s) to encrypt with given key in digit(s) or remove the key in digit(s) to continue");
+                        return;
+                    }
+
+                    if (containsDigit(key) == false && containsDigit(input)) {
+                        alert("Provide key in digit(s) to encrypt plaintext in digit(s) or remove the plaintext in digit(s) to continue");
+                        return;
+                    }
+
+                    if (containsLetter(input)) {
+                        lettersPln = getLetters(input);
+                        lettersLen = lettersPln.length;
+                        diffusedLetters = getDiffusedMessage(lettersPln);
+                    }
+
+                    if ((lettersLen % 2 !== digitsLen % 2) && (lettersLen !== 0 && digitsLen !== 0)) {
+                        alert("Ensure that the length of plaintext letters and digits are both even or are both odd");
+                        return;
+                    }
+
+                    if (containsLetter(key)) {
+                        lettersKey = getLetters(key);
+                    }
+
+                    if (select_cipher.value === 'beta') {
+                        // NEWS Cipher Encryption: Beta Implementation 
+                        let myVigenereKeyL = getVigenereKey(lettersKey);
+                        let myBetaL = new NEWS(diffusedLetters, myVigenereKeyL);
+                        encryptedLetters = myBetaL.getEncryptedLetters();
+                    } else if (select_cipher.value === 'gamma') {
+                        // NEWS Cipher Encryption: Gamma Implementation      
+                        let myExpandedKeyL = getExpandedKey(lettersKey);
+                        let myGammaL = new NEWS(diffusedLetters, myExpandedKeyL);
+                        encryptedLetters = myGammaL.getEncryptedLetters();
+                    }
+
+                } //containsLetter()
+
+                if (containsDigit(input) || containsDigit(key)) {
+
+                    let digitsPln = '';
+                    let diffusedDigits = '';
+                    if (containsDigit(input)) {
+                        digitsPln = getDigits(input);
+                        digitsLen = digitsPln.length;
+                        diffusedDigits = getDiffusedMessage(digitsPln);
+
+                    }
+
+                    if ((lettersLen % 2 !== digitsLen % 2) && (lettersLen !== 0 && digitsLen !== 0)) {
+                        alert("Ensure that the length of plaintext letters and digits are both even or are both odd");
+                        return;
+                    }
+
+                    if (containsDigit(key)) {
+                        digitsKey = getDigits(key);
+                    }
+
+                    if (select_cipher.value === 'beta') {
+                        // NEWS Cipher Encryption: Beta Implementation 
+                        let myVigenereKeyD = getVigenereKey(digitsKey);
+                        let myBetaD = new NEWS(diffusedDigits, myVigenereKeyD);
+                        encryptedDigits = myBetaD.getEncryptedDigits();
+                    } else if (select_cipher.value === 'gamma') {
+                        // NEWS Cipher Encryption: Gamma Implementation      
+                        let myExpandedKeyD = getExpandedKey(digitsKey);
+                        let myGammaD = new NEWS(diffusedDigits, myExpandedKeyD);
+                        encryptedDigits = myGammaD.getEncryptedDigits();
+                    }
+
+                } // containsDigit();
+
+
+                document.getElementById("output").value = format(encryptedLetters, encryptedDigits);
+
+            } else if (dchecked == false) {// Vigenère Cipher Encryption
+
+                input = document.getElementById("input").value.trim();
+                key = document.getElementById("key").value.trim();
+
+                if (!input || !key) {
+                    alert("Please enter both text and key.");
+                    return;
+                }
+
+                if (containsLetter(input) || containsLetter(key)) {
+                    let inputL;
+                    let keyL;
+                    if (containsLetter(input)) {
+                        inputL = getLetters(input);
+                    }
+
+                    if (containsLetter(key)) {
+                        keyL = getLetters(key);
+                    }
+
+                    // plaintext letter and key match check
+                    if (containsLetter(input) === false && containsLetter(key)) {
+                        alert("Provide plaintext in letter(s) to encrypt with given key in letter(s) or remove the key in letter(s) to continue");
+                        return;
+                    }
+
+                    if (containsLetter(key) == false && containsLetter(input)) {
+                        alert("Provide key in letter(s) to encrypt plaintext in letter(s) or remove the plaintext in letter(s) to continue");
+                        return;
+                    }
+
+
+                    if (select_cipher.value === "alpha") {
+                        let myExpandedKeyL = getExpandedKey(keyL);
+                        let myAlphaL = new Vigenere(inputL, myExpandedKeyL);
+                        encryptedLetters = myAlphaL.getEncryptedLetters();
+                    } else if (select_cipher.value === "classical_Vigenere") {
+                        let myVigenereL = new Vigenere(inputL, keyL);
+                        encryptedLetters = myVigenereL.getEncryptedLetters();
+                    }
+
+                }// containsLetter()
+
+                if (containsDigit(input) || containsDigit(key)) {
+                    let inputD;
+                    let keyD;
+                    if (containsDigit(input)) {
+                        inputD = getDigits(input);
+                    }
+
+                    if (containsDigit(key)) {
+                        keyD = getDigits(key);
+                    }
+
+                    // plaintext digits and key match check
+                    if (containsDigit(input) === false && containsDigit(key)) {
+                        alert("Provide plaintext in digit(s) to encrypt with given key in digit(s) or remove the key in digit(s) to continue");
+                        return;
+                    }
+
+                    if (containsDigit(key) == false && containsDigit(input)) {
+                        alert("Provide key in digit(s) to encrypt plaintext in digit(s) or remove the plaintext in digit(s) to continue");
+                        return;
+                    }
+
+                    if (select_cipher.value === "alpha") {
+                        let myExpandedKeyD = getExpandedKey(keyD);
+                        let myAlphaD = new Vigenere(inputD, myExpandedKeyD);
+                        encryptedDigits = myAlphaD.getEncryptedDigits();
+                    } else if (select_cipher.value === "classical_Vigenere") {
+                        let myVigenereD = new Vigenere(inputD, keyD);
+                        encryptedDigits = myVigenereD.getEncryptedDigits();
+                    }
+
+                }// containsDigit()
+                document.getElementById('output').value = format(encryptedLetters, encryptedDigits);
+            } // else if (dchecked==false)
+            document.getElementById("printKeyBTN").disabled = false;
+            document.getElementById("copy-output").disabled = false;
+        } // encrypt()
+
+
+        // Decryption function
+
+        function decryptText() {
+
+            encryptClick = false;
+            decryptClick = true;
+
+            document.getElementById("keyprint").value = "";
+
+            let dchecked = document.getElementById('news_diffusion_option').checked;
+            let impchecked = document.getElementById('news_diffusion_mode_option').checked;
+
+            input = document.getElementById("input").value.trim();
+            key = document.getElementById("key").value.trim();
+            document.getElementById("key").value = key.toUpperCase();
+
+            if (!input || !key) {
+                alert("Please enter both text and key.");
+                return;
+            }
+
+            if (dchecked == true || impchecked == true) {
+
+                if (containsLetter(input) || containsLetter(key)) {
+
+                    let lettersKey = '';
+                    let myExpandedLettersKey = '';
+                    if (containsLetter(key)) {
+                        lettersKey = getLetters(key);
+                        myExpandedLettersKey = getExpandedKey(lettersKey);
+                    }
+
+                    let lettersCpt = '';
+
+                    if (containsLetter(input)) {
+                        lettersCpt = getLetters(input);
+
+                        if (select_cipher.value === 'beta') {
+                            // NEWS Cipher Decryption: Beta Implementation 
+                            let myVigenereKeyL = getVigenereKey(lettersKey);
+                            let myBetaL = new NEWS(lettersCpt, myVigenereKeyL);
+                            decryptedLetters = myBetaL.getDecryptedLetters();
+                        } else if (select_cipher.value === 'gamma') {
+                            // NEWS Cipher Decryption: Gamma Implementation      
+                            let myExpandedKeyL = getExpandedKey(lettersKey);
+                            let myGammaL = new NEWS(lettersCpt, myExpandedKeyL);
+                            decryptedLetters = myGammaL.getDecryptedLetters();
+                        }
+
+                    }
+
+                    // ciphertext letter and key match check
+                    if (containsLetter(input) === false && containsLetter(key)) {
+                        alert("Provide ciphertext in letter(s) to decrypt with given key in letter(s) or remove the key in letter(s) to continue");
+                        return;
+                    }
+
+                    if (containsLetter(key) == false && containsLetter(input)) {
+                        alert("Provide key in letter(s) to decrypt ciphertext in letter(s) or remove the ciphertext in letter(s) to continue");
+                        return;
+                    }
+
+                    undiffusedLetters = getDiffusedMessage(decryptedLetters);
+
+                } //containsLetter()
+
+                if (containsDigit(input) || containsDigit(key)) {
+
+                    let digitsKey = '';
+                    if (containsDigit(key)) {
+                        digitsKey = getDigits(key);
+                    }
+
+                    let digitsCpt = '';
+
+                    if (containsDigit(input)) {
+                        digitsCpt = getDigits(input);
+
+                        if (select_cipher.value === 'beta') {
+                            // NEWS Cipher Decryption: Beta Implementation 
+                            let myVigenereKeyD = getVigenereKey(digitsKey);
+                            let myBetaD = new NEWS(digitsCpt, myVigenereKeyD);
+                            decryptedDigits = myBetaD.getDecryptedDigits();
+                        } else if (select_cipher.value === 'gamma') {
+                            // NEWS Cipher Decryption: Gamma Implementation      
+                            let myExpandedKeyD = getExpandedKey(digitsKey);
+                            let myGammaD = new NEWS(digitsCpt, myExpandedKeyD);
+                            decryptedDigits = myGammaD.getDecryptedDigits();
+                        }
+
+                    }
+
+                    // ciphertext digits and key match check
+                    if (containsDigit(input) === false && containsDigit(key)) {
+                        alert("Provide ciphertext in digit(s) to decrypt with given key in digit(s) or remove the key in digit(s) to continue");
+                        return;
+                    }
+
+                    if (containsDigit(key) == false && containsDigit(input)) {
+                        alert("Provide key in digit(s) to decrypt ciphertext in digit(s) or remove the ciphertext in digit(s) to continue");
+                        return;
+                    }
+
+
+                    undiffusedDigits = getDiffusedMessage(decryptedDigits);
+                } // containsDigit();       
+
+                document.getElementById("output").value = format(undiffusedLetters, undiffusedDigits);
+
+            } else if (dchecked == false) {// Vigenère Cipher Decryption
+
+                input = document.getElementById("input").value.trim();
+                key = document.getElementById("key").value.trim();
+
+                if (!input || !key) {
+                    alert("Please enter both text and key.");
+                    return;
+                }
+
+                if (containsLetter(input) || containsLetter(key)) {
+
+                    let inputL;
+                    let keyL;
+
+                    if (containsLetter(input)) {
+                        inputL = getLetters(input);
+                    }
+
+                    if (containsLetter(key)) {
+                        keyL = getLetters(key);
+                    }
+
+                    // ciphertext letter and key match check
+                    if (containsLetter(input) === false && containsLetter(key)) {
+                        alert("Provide ciphertext in letter(s) to decrypt with given key in letter(s) or remove the key in letter(s) to continue");
+                        return;
+                    }
+
+                    if (containsLetter(key) == false && containsLetter(input)) {
+                        alert("Provide key in letter(s) to decrypt ciphertext in letter(s) or remove the ciphertext in letter(s) to continue");
+                        return;
+                    }
+
+                    if (select_cipher.value === "alpha") {
+                        let myExpandedKeyL = getExpandedKey(keyL);
+                        let myAlphaL = new Vigenere(inputL, myExpandedKeyL);
+                        decryptedLetters = myAlphaL.getDecryptedLetters();
+                    } else if (select_cipher.value === "classical_Vigenere") {
+                        let myVigenereL = new Vigenere(inputL, keyL);
+                        decryptedLetters = myVigenereL.getDecryptedLetters();
+                    }
+
+                } // containsLetter()
+
+                if (containsDigit(input) || containsDigit(key)) {
+
+                    let inputD;
+                    let keyD;
+
+                    if (containsDigit(input)) {
+                        inputD = getDigits(input);
+                    }
+
+                    if (containsDigit(key)) {
+                        keyD = getDigits(key);
+                    }
+
+                    // ciphertext digits and key match check
+                    if (containsDigit(input) === false && containsDigit(key)) {
+                        alert("Provide ciphertext in digit(s) to decrypt with given key in digit(s) or remove the key in digit(s) to continue");
+                        return;
+                    }
+
+                    if (containsDigit(key) == false && containsDigit(input)) {
+                        alert("Provide key in digit(s) to decrypt ciphertext in digit(s) or remove the ciphertext in digit(s) to continue");
+                        return;
+                    }
+
+                    if (select_cipher.value === "alpha") {
+                        let myExpandedKeyD = getExpandedKey(keyD);
+                        let myAlphaD = new Vigenere(inputD, myExpandedKeyD);
+                        decryptedDigits = myAlphaD.getDecryptedDigits();
+                    } else if (select_cipher.value === "classical_Vigenere") {
+                        let myVigenereD = new Vigenere(inputD, keyD);
+                        decryptedDigits = myVigenereL.getDecryptedDigits();
+                    }
+                } // containsDigit()
+
+                document.getElementById('output').value = format(decryptedLetters, decryptedDigits);
+            }
+            document.getElementById("printKeyBTN").disabled = false;
+            document.getElementById("copy-output").disabled = false;
+        } // decrypt()
+
+
+
+        function isNEWSFunctionChecked() {
+            let checkNEWS = document.getElementById("news_diffusion_option");
+            let result = false;
+            if (checkNEWS.checked == true) {
+                result = true;
+            } else if (checkNEWS.checked == false) {
+                result = false;
+            }
+            return result;
+        }
+
+        function isImplementationChecked() {
+            let checkImplementation = document.getElementById("news_diffusion_mode_option");
+            let result = false;
+            if (checkImplementation.checked == true) {
+                result = true;
+            } else if (checkImplementation.checked == false) {
+                result = false;
+            }
+            return result;
+        }
+
+        // get value from select options
+        // get diffusion options
+        function getNEWSFunction() {
+            let myNEWSOptions = document.getElementById('mySelectFunc').options;
+            let selectedOption;
+            for (let i = 0; i < myNEWSOptions.length; i++) {
+                if (myNEWSOptions[i].selected) {
+                    selectedOption = myNEWSOptions[i].value;
+                    break;
+                }
+            }
+            return selectedOption;
+        }
+
+        // get diffusion options
+        function getNEWSImplementation() {
+            let myImplementationOptions = document.getElementById('mySelectMode').options;
+            let selectedOption;
+            for (let i = 0; i < myImplementationOptions.length; i++) {
+                if (myImplementationOptions[i].selected) {
+                    selectedOption = myImplementationOptions[i].value;
+                    break;
+                }
+            }
+            return selectedOption;
+        }
+
+        function keyDiffuser(myVigenereKey) {
+            let key_diff = document.getElementById('key-diffuser-option');
+            if (key_diff.value === 'northKey') {
+                let north = new NorthDiffusion(myVigenereKey);
+                return north.getFirstOrbit();
+            } else if (key_diff.value === 'eastKey') {
+                let east = new EastDiffusion(myVigenereKey);
+                return east.getFirstOrbit();
+            } else if (key_diff.value === 'westKey') {
+                let west = new WestDiffusion(myVigenereKey);
+                return west.getFirstOrbit();
+            } else if (key_diff.value === 'southKey') {
+                let south = new SouthDiffusion(myVigenereKey);
+                return south.getFirstOrbit();
+            }
+        } // keyDiffuser
+
+        function produceExpandedKey() {
+
+            let key = document.getElementById('genVigKeyInput').value;
+            let targetLenL = document.getElementById('keyLenL').value;
+            let targetLenD = document.getElementById('keyLenD').value;
+            let myExpandedKeyL = "";
+            let myExpandedKeyD = "";
+            let keyL = "";
+            let keyD = "";
+            let keyExpandedL = "";
+            let keyExpandedD = "";
+            //targetLenL=10;
+            //targetLenD=10;
+            if (key == "") {
+                alert("Enter Vigenère key in letters or digits");
+                return;
+            }
+
+            if (containsLetter(key) || containsDigit(key)) {
+                document.getElementById('copy-gen-key').disabled = false;
+                if (containsLetter(key)) {
+                    if (targetLenL < 1) {
+                        alert("Enter a valid target key length for letters");
+                        return;
+                    }
+                    keyL = getLetters(key);
+
+                    keyExpandedL = keyDiffuser(keyL);
+                    keyL = keyL.toUpperCase();
+                    while (keyExpandedL.length < targetLenL) {
+                        //northL = new North(keyExpandedL);
+                        keyExpandedL = keyExpandedL + keyDiffuser(keyExpandedL);
+                        keyExpandedL = keyDiffuser(keyExpandedL);
+                    }
+
+                    //northL = new North(keyExpandedL.slice(0, lettersPln.length));
+
+                    keyExpandedL = keyDiffuser(keyExpandedL.slice(0, targetLenL));
+                    myExpandedKeyL = keyExpandedL;
+                }
+
+                if (containsDigit(key)) {
+
+                    if (targetLenD < 1) {
+                        alert("Enter a valid target key length for digits");
+                        return;
+                    }
+
+                    keyD = getDigits(key);
+
+                    keyExpandedD = keyDiffuser(keyD);
+
+                    while (keyExpandedD.length < targetLenD) {
+                        //northL = new North(keyExpandedL);
+                        keyExpandedD = keyExpandedD + keyDiffuser(keyExpandedD);
+                        keyExpandedD = keyDiffuser(keyExpandedD);
+                    }
+                    keyExpandedD = keyDiffuser(keyExpandedD.slice(0, targetLenD));
+                    myExpandedKeyD = keyExpandedD;
+                }
+
+            } // containsLetter(key)||containsDigit(key)
+            document.getElementById('genVigKeyInput').value = keyL + " " + keyD;
+            document.getElementById('expandedKeyOutput').value = myExpandedKeyL + " " + myExpandedKeyD;
+        }
+
+        function getEffectiveKey() {
+            // document.getElementById('output').value = "";
+            dchecked = document.getElementById('news_diffusion_option').checked;
+            let effectiveKeyL = "";
+            let effectiveKeyD = "";
+            let key = document.getElementById('key').value;
+            let keyL = "";
+            let keyD = "";
+
+            if (containsLetter(key)) {
+                keyL = getLetters(key).toUpperCase();
+            }
+
+            if (containsDigit(key)) {
+                keyD = getDigits(key);
+            }
+
+            document.getElementById("copy-enc-key").disabled = false;
+
+            let selected_cipher = select_cipher.value;
+            if (dchecked == true) {
+                if (selected_cipher === "beta") {
+                    if (keyL != "") {
+                        effectiveKeyL = getVigenereKey(keyL);
+                    }
+                    if (keyD != "") {
+                        effectiveKeyD = getVigenereKey(keyD);
+                    }
+                } else if (selected_cipher === "gamma") {
+                    if (keyL != "") {
+                        effectiveKeyL = getExpandedKey(keyL);
+                    }
+                    if (keyD != "") {
+                        effectiveKeyD = getExpandedKey(keyD);
+                    }
+                }
+            } else if (dchecked == false) {
+                if (selected_cipher === "alpha") {
+                    if (keyL != "") {
+                        effectiveKeyL = getExpandedKey(keyL);
+                    }
+                    if (keyD != "") {
+                        effectiveKeyD = getExpandedKey(keyD);
+                    }
+                } else if (selected_cipher === "classical_Vigenere") {
+                    if (keyL != "") {
+                        effectiveKeyL = getVigenereKey(keyL);
+                    }
+                    if (keyD != "") {
+                        effectiveKeyD = getVigenereKey(keyD);
+                    }
+                }
+            }
+            document.getElementById('keyprint').value = effectiveKeyL + " " + effectiveKeyD;
+        }
+
+        function getDiffusedMessage(message) {
+            let dchecked = document.getElementById('news_diffusion_option').checked;
+            let impchecked = document.getElementById('news_diffusion_mode_option').checked;
+
+            let result = '';
+
+            if (impchecked == true && dchecked == true) {
+                //  alert('N=yes,  I =Yes');
+
+                let selectedImplementation = getNEWSImplementation();
+                let selectedNEWSFunction = getNEWSFunction();
+
+                if (selectedImplementation == 'outward') {
+                    if (selectedNEWSFunction == 'north') {
+                        result = getOutWardMode(message, 'N');
+                    } else if (selectedNEWSFunction == 'east') {
+                        result = getOutWardMode(message, 'E');
+                    } else if (selectedNEWSFunction == 'west') {
+                        result = getOutWardMode(message, 'W');
+                    } else if (selectedNEWSFunction == 'south') {
+                        result = getOutWardMode(message, 'S');
+                    } else if (selectedNEWSFunction == 'north_odd') {
+                        result = getOutWardMode(message, 'NR');
+                    } else if (selectedNEWSFunction == 'east_odd') {
+                        result = getOutWardMode(message, 'ER');
+                    } else if (selectedNEWSFunction == 'west_odd') {
+                        result = getOutWardMode(message, 'WR');
+                    } else if (selectedNEWSFunction == 'south_odd') {
+                        result = getOutWardMode(message, 'SR');
+                    }
+
+                } else if (selectedImplementation == 'inward') {
+
+                    if (selectedNEWSFunction == 'north') {
+                        result = getInWardMode(message, 'N');
+                    } else if (selectedNEWSFunction == 'east') {
+                        result = getInWardMode(message, 'E');
+                    } else if (selectedNEWSFunction == 'west') {
+                        result = getInWardMode(message, 'W');
+                    } else if (selectedNEWSFunction == 'south') {
+                        result = getInWardMode(message, 'S');
+                    } else if (selectedNEWSFunction == 'north_odd') {
+                        result = getInWardMode(message, 'NR');
+                    } else if (selectedNEWSFunction == 'east_odd') {
+                        result = getInWardMode(message, 'ER');
+                    } else if (selectedNEWSFunction == 'west_odd') {
+                        result = getInWardMode(message, 'WR');
+                    } else if (selectedNEWSFunction == 'south_odd') {
+                        result = getInWardMode(message, 'SR');
+                    }
+                } else if (selectedImplementation == 'rightward') {
+                    if (selectedNEWSFunction == 'north') {
+                        result = getRightWardMode(message, 'N');
+                    } else if (selectedNEWSFunction == 'east') {
+                        result = getRightWardMode(message, 'E');
+                    } else if (selectedNEWSFunction == 'west') {
+                        result = getRightWardMode(message, 'W');
+                    } else if (selectedNEWSFunction == 'south') {
+                        result = getRightWardMode(message, 'S');
+                    } else if (selectedNEWSFunction == 'north_odd') {
+                        result = getRightWardMode(message, 'NR');
+                    } else if (selectedNEWSFunction == 'east_odd') {
+                        result = getRightWardMode(message, 'ER');
+                    } else if (selectedNEWSFunction == 'west_odd') {
+                        result = getRightWardMode(message, 'WR');
+                    } else if (selectedNEWSFunction == 'south_odd') {
+                        result = getRightWardMode(message, 'SR');
+                    }
+
+                } else if (selectedImplementation == 'rightwardReversed') {
+                    if (selectedNEWSFunction == 'north') {
+                        result = getRightWardReversedMode(message, 'N');
+                    } else if (selectedNEWSFunction == 'east') {
+                        result = getRightWardReversedMode(message, 'E');
+                    } else if (selectedNEWSFunction == 'west') {
+                        result = getRightWardReversedMode(message, 'W');
+                    } else if (selectedNEWSFunction == 'south') {
+                        result = getRightWardReversedMode(message, 'S');
+                    } else if (selectedNEWSFunction == 'north_odd') {
+                        result = getRightWardReversedMode(message, 'NR');
+                    } else if (selectedNEWSFunction == 'east_odd') {
+                        result = getRightWardReversedMode(message, 'ER');
+                    } else if (selectedNEWSFunction == 'west_odd') {
+                        result = getRightWardReversedMode(message, 'WR');
+                    } else if (selectedNEWSFunction == 'south_odd') {
+                        result = getRightWardReversedMode(message, 'SR');
+                    }
+
+                } else if (selectedImplementation == 'leftward') {
+                    if (selectedNEWSFunction == 'north') {
+                        result = getLeftWardMode(message, 'N');
+                    } else if (selectedNEWSFunction == 'east') {
+                        result = getLeftWardMode(message, 'E');
+                    } else if (selectedNEWSFunction == 'west') {
+                        result = getLeftWardMode(message, 'W');
+                    } else if (selectedNEWSFunction == 'south') {
+                        result = getLeftWardMode(message, 'S');
+                    } else if (selectedNEWSFunction == 'north_odd') {
+                        result = getLeftWardMode(message, 'NR');
+                    } else if (selectedNEWSFunction == 'east_odd') {
+                        result = getLeftWardMode(message, 'ER');
+                    } else if (selectedNEWSFunction == 'west_odd') {
+                        result = getLeftWardMode(message, 'WR');
+                    } else if (selectedNEWSFunction == 'south_odd') {
+                        result = getLeftWardMode(message, 'SR');
+                    }
+
+                } else if (selectedImplementation == 'leftwardReversed') {
+                    if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'north') {
+                        result = getLeftWardReversedMode(message, 'N');
+                    } else if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'east') {
+                        result = getLeftWardReversedMode(message, 'E');
+                    } else if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'west') {
+                        result = getLeftWardReversedMode(message, 'W');
+                    } else if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'south') {
+                        result = getLeftWardReversedMode(message, 'S');
+                    } else if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'north_odd') {
+                        result = getLeftWardReversedMode(message, 'NR');
+                    } else if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'east_odd') {
+                        result = getLeftWardReversedMode(message, 'ER');
+                    } else if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'west_odd') {
+                        result = getLeftWardReversedMode(message, 'WR');
+                    } else if (selectedImplementation == 'leftwardReversed' && selectedNEWSFunction == 'south_odd') {
+                        result = getLeftWardReversedMode(message, 'SR');
+                    }
+
+                }
+
+            } else if (impchecked == false && dchecked == true) {
+                // alert('N=yes,  I =no');
+                let selectedNEWSFunction = getNEWSFunction();
+                if (selectedNEWSFunction == 'north') {
+                    result = getNorthDiffusion(message);
+                } else if (selectedNEWSFunction == 'east') {
+                    result = getEastDiffusion(message);
+                } else if (selectedNEWSFunction == 'west') {
+                    result = getWestDiffusion(message);
+                } else if (selectedNEWSFunction == 'south') {
+                    result = getSouthDiffusion(message);
+                } else if (selectedNEWSFunction == 'north_odd') {
+                    result = getNorthOddDiffusion(message);
+                } else if (selectedNEWSFunction == 'east_odd') {
+                    result = getEastOddDiffusion(message);
+                } else if (selectedNEWSFunction == 'west_odd') {
+                    result = getWestOddDiffusion(message);
+                } else if (selectedNEWSFunction == 'south_odd') {
+                    result = getSouthOddDiffusion(message);
+                }
+            } // Only NEWS Function Option Selected
+            return result;
+        } // getDiffusedMessage();
+
+
+
+        function newsDiffuseExtract(message, functionDiff, _PI) {
+
+            let diffusedIntermediateChars = '';
+            if (functionDiff.toUpperCase() == 'N') {
+                diffusedIntermediateChars = getNorthDiffusion(message, _PI);
+            } else if (functionDiff.toUpperCase() == 'E') {
+                diffusedIntermediateChars = getEastDiffusion(message, _PI);
+            } else if (functionDiff.toUpperCase() == 'W') {
+                diffusedIntermediateChars = getWestDiffusion(message, _PI);
+            } else if (functionDiff.toUpperCase() == 'S') {
+                diffusedIntermediateChars = getSouthDiffusion(message, _PI);
+            } else if (functionDiff.toUpperCase() == 'NR') {
+                diffusedIntermediateChars = getNorthOddDiffusion(message, _PI);
+            } else if (functionDiff.toUpperCase() == 'ER') {
+                diffusedIntermediateChars = getEastOddDiffusion(message, _PI);
+            } else if (functionDiff.toUpperCase() == 'WR') {
+                diffusedIntermediateChars = getWestOddDiffusion(message, _PI);
+            } else if (functionDiff.toUpperCase() == 'SR') {
+                diffusedIntermediateChars = getSouthOddDiffusion(message, _PI);
+            } else {
+                alert('Wrong diffusion option');
+                return;
+            }
+            return diffusedIntermediateChars;
+        }
+
+
+        // diffusion functions
+        function getNorthDiffusion(message) {
+            initIndexVariables(message);
+            let north = new NorthDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return north.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return north.getOrbitAt(1);
+            }
+        }
+
+        function getEastDiffusion(message) {
+            initIndexVariables(message);
+            let east = new EastDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return east.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return east.getOrbitAt(1);
+            }
+        }
+
+        function getWestDiffusion(message) {
+            initIndexVariables(message);
+            let west = new WestDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return west.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return west.getOrbitAt(1);
+            }
+        }
+
+        function getSouthDiffusion(message) {
+            initIndexVariables(message);
+            let south = new SouthDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return south.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return south.getOrbitAt(1);
+            }
+        }
+
+        function getNorthOddDiffusion(message) {
+            initIndexVariables(message);
+            let northR = new NorthOddDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return northR.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return northR.getOrbitAt(1);
+            }
+        }
+
+        function getEastOddDiffusion(message) {
+            initIndexVariables(message);
+            let eastR = new EastOddDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return eastR.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return eastR.getOrbitAt(1);
+            }
+        }
+
+        function getWestOddDiffusion(message) {
+            initIndexVariables(message);
+            let westR = new WestOddDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return westR.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return westR.getOrbitAt(1);
+            }
+        }
+
+        function getSouthOddDiffusion(message) {
+            initIndexVariables(message);
+            let southR = new SouthOddDiffusion(message, _SubstitutionIndex);
+            if (newsDiffusionModeOption.checked === false) {
+                return southR.getOrbitAt(orbitIndex);
+            } else if (newsDiffusionModeOption.checked === true) {
+                return southR.getOrbitAt(1);
+            }
+        }
+
+        // get implementation diffusion
+
+        function getOutWardMode(message, _NEWSFunction) {
+
+            initIndexVariables(message);
+            let outWardDiff = new OutWardMode(message, _NEWSFunction, _SubstitutionIndex);
+
+            return outWardDiff.getOrbitAt(orbitIndex);
+        }
+
+        function getInWardMode(message, _NEWSFunction) {
+
+            initIndexVariables(message);
+            let inWardDiff = new InWardMode(message, _NEWSFunction, _SubstitutionIndex);
+
+            return inWardDiff.getOrbitAt(orbitIndex);
+        }
+
+        function getRightWardMode(message, _NEWSFunction) {
+
+            initIndexVariables(message);
+            let rightWardDiff = new RightWardMode(message, _NEWSFunction, _SubstitutionIndex);
+
+            return rightWardDiff.getOrbitAt(orbitIndex);
+        }
+
+        function getRightWardReversedMode(message, _NEWSFunction) {
+
+            initIndexVariables(message);
+            let rightWardReversedDiff = new RightWardReversedMode(message, _NEWSFunction, _SubstitutionIndex);
+
+            return rightWardReversedDiff.getOrbitAt(orbitIndex);
+        }
+
+        function getLeftWardMode(message, _NEWSFunction) {
+
+            initIndexVariables(message);
+            let leftWardDiff = new LeftWardMode(message, _NEWSFunction, _SubstitutionIndex);
+
+            return leftWardDiff.getOrbitAt(orbitIndex);
+        }
+
+        function getLeftWardReversedMode(message, _NEWSFunction) {
+
+            initIndexVariables(message);
+            let leftWardReversedDiff = new LeftWardReversedMode(message, _NEWSFunction, _SubstitutionIndex);
+
+            return leftWardReversedDiff.getOrbitAt(orbitIndex);
+        }
+
+        //**********************************************
+        function initIndexVariables(message) {
+            if (isLetter(message[0])) {
+                orbitIndex = document.getElementById('orbitIndexL').value;
+                _SubstitutionIndex = document.getElementById('_SubstitutionIndexL').value;
+            } else if (isDigit(message[0])) {
+                orbitIndex = document.getElementById('orbitIndexD').value;
+                _SubstitutionIndex = document.getElementById('_SubstitutionIndexD').value;
+            }
+        }// initIndexVariables()
+
+
+        // let functionDiff;
+        function checkDiffusionOption() {
+            if (!(functionDiff == "N" || functionDiff == "NR" || functionDiff == "E" || functionDiff == "ER" || functionDiff == "W" || functionDiff == "WR" || functionDiff == "S" || functionDiff == "SR")) {
+                alert("enter valid diffusion option");
+                return;
+            }
+        }
+
+        function getExpandedKey(key) {
+            let input = document.getElementById("input").value.trim();
+            // let key = document.getElementById("key").value.trim();
+
+            if (!input || !key) {
+                alert("Please enter both text and key.");
+                return;
+            }
+
+            let generatedLettersKey = '';
+            let generatedDigitsKey = '';
+            let generatedKey = '';
+
+            if (containsLetter(key) && containsLetter(input)) {
+                // for letters
+                let lettersPln = '';
+                let lettersKey = '';
+                let keyExpandedL = '';
+
+                lettersKey = getLetters(key);
+                lettersPln = getLetters(input);
+                keyExpandedL = lettersKey;
+
+                while (true) {
+                    keyExpandedL = keyDiffuser(keyExpandedL);
+                    if (keyExpandedL.length > lettersPln.length) {
+                        generatedLettersKey = keyDiffuser(keyExpandedL.slice(0, lettersPln.length));
+                        break;
+                    }
+                    keyExpandedL = keyExpandedL + keyDiffuser(keyExpandedL);
+                }
+
+                generatedKey = generatedLettersKey;
+
+            } else if (containsDigit(key) && containsDigit(input)) {
+
+                // for digits
+                let digitsPln = '';
+                let digitsKey = '';
+                let keyExpandedD = '';
+
+                digitsKey = getDigits(key);
+                digitsPln = getDigits(input);
+
+                keyExpandedD = digitsKey;
+
+                while (true) {
+                    keyExpandedD = keyDiffuser(keyExpandedD);
+                    if (keyExpandedD.length > digitsPln.length) {
+                        generatedDigitsKey = keyDiffuser(keyExpandedD.slice(0, digitsPln.length));
+                        break;
+                    }
+                    keyExpandedD = keyExpandedD + keyDiffuser(keyExpandedD);
+                }
+
+                generatedKey = generatedDigitsKey;
+
+            } // else if sttmnt
+
+            return generatedKey;
+        }
+
+        function getVigenereKey(key) {
+            input = document.getElementById("input").value.trim();
+
+            let plainMessage = '';
+            let keyRepeated = '';
+
+            if (containsLetter(input) && containsLetter(key)) {
+                plainMessage = getLetters(input);
+
+                let myVigenere = new Vigenere(plainMessage, key);
+                keyRepeated = myVigenere.getRepeatedKey().toUpperCase();
+
+            }
+
+            if (containsDigit(input) && containsDigit(key)) {
+                plainMessage = getDigits(input);
+
+                let myVigenere = new Vigenere(plainMessage, key);
+                keyRepeated = myVigenere.getRepeatedKey();
+            }
+            return keyRepeated;
+        }
+
+
+        // send collected letters or digits
+        function showExpandedKey() {
+            key = document.getElementById("key").value.trim();
+            dchecked = document.getElementById('news_diffusion_option').checked;
+
+            if (!input || !key) {
+                alert("Please enter both text and key.");
+                return;
+            }
+
+            let lettersKey = "";
+            let digitsKey = "";
+
+            if (dchecked == true) {
+
+                if (containsLetter(key)) {
+                    let keyL = getLetters(key);
+                    if (select_cipher.value === "beta") {
+                        lettersKey = getVigenereKey(keyL)
+                    } else if (select_cipher.value === "gamma") {
+                        lettersKey = getExpandedKey(keyL);
+                    }
+                }
+
+                if (containsDigit(key)) {
+                    let keyD = getDigits(key);
+                    if (select_cipher.value === "beta") {
+                        digitsKey = getVigenereKey(keyD)
+                    } else if (select_cipher.value === "gamma") {
+                        digitsKey = getExpandedKey(keyD);
+                    }
+                }
+                alert(lettersKey + ' ' + digitsKey);
+
+            } else if (dchecked == false) {
+                let lettersKey = "";
+                let digitsKey = "";
+                if (containsLetter(key)) {
+                    let keyL = getLetters(key);
+                    if (select_cipher.value === "alpha") {
+                        lettersKey = getExpandedKey(keyL)
+                    } else if (select_cipher.value === "classical_Vigenere") {
+                        lettersKey = getVigenereKey(keyL);
+                    }
+                }
+                if (containsDigit(key)) {
+                    let keyD = getDigits(key);
+                    if (select_cipher.value === "alpha") {
+                        digitsKey = getExpandedKey(keyD)
+                    } else if (select_cipher.value === "classical_Vigenere") {
+                        digitsKey = getVigenereKey(keyD);
+                    }
+                }
+
+                alert(lettersKey + " " + digitsKey);
+            }
+        }
+
+        function clearGenField() {
+            let keyPal = document.getElementById("expandedKeyOutput").value = "";
+            let vigKey = document.getElementById("genVigKeyInput").value = "";
+            let keyLenL = document.getElementById("keyLenL").value = "";
+            let keyLenD = document.getElementById("keyLenD").value = "";
+            if (keyPal !== "" || vigKey != "" || keyLenL != "" || keyLenD != "") {
+                document.getElementById("expandedKeyOutput").value = "";
+                document.getElementById("genVigKeyInput").value = "";
+                document.getElementById("keyLenL").value = "";
+                document.getElementById("keyLenD").value = "";
+            }
+            document.getElementById('copy-gen-key').disabled = true;
+
+        }
+
+        function containsLetter(text) {
+            let result = false;
+            for (let i = 0; i < text.length; i++) {
+                if (isLetter(text[i])) {
+                    result = true;
+                    break;
+                }
+            }
+            return result;
+        }
+
+        function containsDigit(text) {
+            let result = false;
+            for (let i = 0; i < text.length; i++) {
+                if (isDigit(text[i])) {
+                    result = true;
+                    break;
+                }
+            }
+            return result;
+        }
+
+        // Extract letters from input
+        function getLetters(myLetters) {
+
+            let extractedLetters = "";
+
+            if (!myLetters) {
+                alert("Please provide a text.");
+                return;
+            }
+
+            for (let i = 0; i < myLetters.length; i++) {
+
+                if (this.isLetter(myLetters[i])) {
+                    extractedLetters += myLetters[i];
+                } else {
+                    continue;
+                }
+            }
+
+            return extractedLetters;
+        }
+
+        // Checks if given character is a letter
+        function isLetter(myChar) {
+            myChar = myChar.toUpperCase();
+            let result = false;
+            if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
+                result = true;
+            }
+            return result;
+        }
+
+        // Extract digits from input
+        function getDigits(myDigit) {
+            let extractedPlainDigits = "";
+
+            if (!myDigit) {
+                alert("Please enter both text and key.");
+                return;
+            }
+
+            for (let i = 0; i < myDigit.length; i++) {
+
+                if (this.isDigit(myDigit[i])) {
+                    extractedPlainDigits += myDigit[i];
+                } else {
+                    continue;
+                }
+            }
+
+            return extractedPlainDigits;
+        }
+
+        function isDigit(myChar) {
+            let result = false;
+            if (myChar.charCodeAt(0) >= 48 && myChar.charCodeAt(0) <= 57) {
+                result = true;
+            }
+            return result;
+
+        }
+
+        function showDiffusion() {
+            let func_implement_cont = document.getElementById("func_implement_container");
+            func_implement_cont.style.visibility = "visible";
+            func_implement_cont.style.height = "";
+
+        }
+
+        function hideDiffusion() {
+            let func_implement_cont = document.getElementById("func_implement_container");
+            func_implement_cont.style.visibility = "hidden";
+            func_implement_cont.style.height = 0;
+
+        }
+
+        function enableKeyDiffuser() {
+            let keyFuncSelect = document.getElementById("key-diffuser-option");
+            keyFuncSelect.selectedIndex = 0;
+            keyFuncSelect.disabled = false;
+        }
+
+        function disableKeyDiffuser() {
+            let keyFuncSelect = document.getElementById("key-diffuser-option");
+            keyFuncSelect.selectedIndex = 0;
+            keyFuncSelect.disabled = true;
+        }
+
+        function showIndexesL(_PIndexState) {
+            document.getElementById("_OILcontainer").style.visibility = "visible";
+            if (_PIndexState == true) {
+                document.getElementById("_SILcontainer").style.visibility = "visible";
+            }
+            document.getElementsByClassName("indexes")[0].style.visibility = "visible";
+            document.getElementsByClassName("indexes")[0].style.height = "";
+
+        }
+
+        function hideIndexesL(_PIndexState) {
+            document.getElementById("_OILcontainer").style.visibility = "hidden";
+            if (_PIndexState == true) {
+                document.getElementById("_SILcontainer").style.visibility = "hidden";
+            }
+            document.getElementsByClassName("indexes")[0].style.visibility = "hidden";
+            document.getElementsByClassName("indexes")[0].style.height = 0;
+
+        }
+
+        function showIndexesD(_PIndexState) {
+            document.getElementById("_OIDcontainer").style.visibility = "visible";
+            if (_PIndexState == true) {
+                document.getElementById("_SIDcontainer").style.visibility = "visible";
+            }
+            document.getElementsByClassName("indexes")[1].style.visibility = "visible";
+            document.getElementsByClassName("indexes")[1].style.height = "";
+
+        }
+
+        function hideIndexesD(_PIndexState) {
+            if (_PIndexState == true) {
+                document.getElementById("_SIDcontainer").style.visibility = "hidden";
+            }
+            document.getElementById("_OIDcontainer").style.visibility = "hidden";
+            document.getElementsByClassName("indexes")[1].style.visibility = "hidden";
+            document.getElementsByClassName("indexes")[1].style.height = 0;
+
+        }
+
+
+        function reseter() {
+            hideIndexesL(true);
+            hideIndexesD(true);
+            document.getElementById("input").value = "";
+            document.getElementById("key").value = "";
+            document.getElementById("output").value = "";
+            document.getElementById("keyprint").value = "";
+            document.getElementById("orbitIndexL").value = 1;
+            document.getElementById("orbitIndexD").value = 1;
+            document.getElementById("_SubstitutionIndexL").value = 0;
+            document.getElementById("_SubstitutionIndexD").value = 0;
+            document.getElementById("mySelectMode").selectedIndex = 0;
+            document.getElementById("mySelectFunc").selectedIndex = 0;
+            document.getElementById("encRadio").checked = true;
+            document.getElementById('news_diffusion_mode_option').checked = false;
+            document.getElementById("mySelectMode").disabled = true;
+            document.getElementById("btnEnc").disabled = false;
+            document.getElementById("btnDec").disabled = true;
+            document.getElementById("lettersLen").innerText = "Letters length = 0, ";
+            document.getElementById("digitsLen").innerText = "Digits length = 0";
+            document.getElementById("copy-enc-key").disabled = true;
+            document.getElementById("copy-output").disabled = true;
+
+        }
+
+        function format(encryptedLetters, encryptedDigits) {
+
+            const input = document.getElementById("input").value.trim();
+
+            let letterCount = 0;
+            let digitCount = 0;
+
+            let myFormatArray = new Array();
+
+            for (let i = 0; i < input.length; i++) {
+                if (formatState == true) {
+                    if (isLetter(input[i]) || isDigit(input[i])) {
+                        if (isLetter(input[i])) {
+                            if (input[i] === input[i].toUpperCase()) {
+                                myFormatArray.push(encryptedLetters[letterCount].toUpperCase());
+                                letterCount++;
+                            } else {
+                                myFormatArray.push(encryptedLetters[letterCount].toLowerCase());
+                                letterCount++;
+                            }
+                        } else if (isDigit(input[i])) {
+                            myFormatArray.push(encryptedDigits[digitCount]);
+                            digitCount++;
+                        }
+
+                    } else {
+                        myFormatArray.push(input[i]); // Non-alphabetic or non-digits characters remain unchanged
+                    }
+                    /*formatState*/
+                } else if (formatState == false) {
+                    if (isLetter(input[i]) || isDigit(input[i])) {
+
+                        if (isLetter(input[i])) {
+                            myFormatArray.push(encryptedLetters[letterCount]);
+                            letterCount++;
+                        } else if (isDigit(input[i])) {
+                            myFormatArray.push(encryptedDigits[digitCount]);
+                            digitCount++;
+                        }
+
+                    } else {
+                        myFormatArray.push(""); // remove white space
+                    }
+                }// myFormat==false
+            }// for loop
+
+            return myFormatArray.join("");
+        }// format()
+
+
+
+    </script>
+    <!-- NEWS diffusion implementations scripts -->
+    <script src="scripts/news_diffusion_modes/outWardMode.js"></script>
+    <script src="scripts/news_diffusion_modes/inWardMode.js"></script>
+    <script src="scripts/news_diffusion_modes/rightWardMode.js"></script>
+    <script src="scripts/news_diffusion_modes/rightWardReversedMode.js"></script>
+    <script src="scripts/news_diffusion_modes/leftWardMode.js"></script>
+    <script src="scripts/news_diffusion_modes/leftWardReversedMode.js"></script>
+
+</body>
+
+</html>

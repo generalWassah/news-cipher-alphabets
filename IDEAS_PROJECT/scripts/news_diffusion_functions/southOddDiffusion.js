@@ -1,37 +1,37 @@
 class SouthOddDiffusion {
-    
-    setMessage(message){
+
+    setMessage(message) {
         this.originalText = message;
     }
-    
-    constructor(text, _PalestineIndex) {
-        
+
+    constructor(text, _SubstitutionIndex) {
+
         this.text = text.toUpperCase();
         this.initText;
-        this._PalestineIndex = _PalestineIndex;
-        
+        this._SubstitutionIndex = _SubstitutionIndex;
+
         this.modulo;
         this.strtIndex;
     }
 
     getSouthOddDiffusion() {
-        
-         if(this.isLetter(this.initText.charAt(0))){
-            
-          this.modulo = 26;
-          this.strtIndex = 65;
-            
-      }else if(this.isDigit(this.initText.charAt(0))){
-          
-        this.modulo = 10;
-        this.strtIndex = 48;
-          
-      }
-        
+
+        if (this.isLetter(this.initText.charAt(0))) {
+
+            this.modulo = 26;
+            this.strtIndex = 65;
+
+        } else if (this.isDigit(this.initText.charAt(0))) {
+
+            this.modulo = 10;
+            this.strtIndex = 48;
+
+        }
+
         let textNsum = 0;
         let aski = 0;
         for (let i = 0; i < this.initText.length; i++) {
-            if (i != this._PalestineIndex) {
+            if (i != this._SubstitutionIndex) {
                 aski = this.initText.charCodeAt(i) - this.strtIndex;
                 textNsum = ((textNsum - aski) % this.modulo + this.modulo) % this.modulo;
             } else {
@@ -43,13 +43,13 @@ class SouthOddDiffusion {
         let discardedChar = String.fromCharCode(textNsum + this.strtIndex);
 
         let dChar = this.initText.split("");
-        dChar[this._PalestineIndex] = discardedChar;
+        dChar[this._SubstitutionIndex] = discardedChar;
         let myStr = dChar.join("");
         //clear array
         dChar.splice(0, dChar.length);
-        
+
         // South diffusion function definition
-        let a1 = 0, x1 = this.initText.charCodeAt(this._PalestineIndex) - this.strtIndex;
+        let a1 = 0, x1 = this.initText.charCodeAt(this._SubstitutionIndex) - this.strtIndex;
         let a2 = 0, x2 = 0;
 
         // diffusion function
@@ -74,7 +74,7 @@ class SouthOddDiffusion {
         this.initText = this.text;
         let i = 1;
         while (true) {
-            let orbit = this.getSouthOddDiffusion(_PalestineIndex);
+            let orbit = this.getSouthOddDiffusion(_SubstitutionIndex);
             if (i == orbitIndex || orbit === this.text) {
                 return orbit;
             }
@@ -90,7 +90,7 @@ class SouthOddDiffusion {
         let i = 1;
         while (range > 0) {
             orbitsInRange = this.getSouthOddDiffusion();
-            document.getElementById("printText").value += i++ + ". " + orbitsInRange +String.fromCharCode(10);
+            document.getElementById("printText").value += i++ + ". " + orbitsInRange + String.fromCharCode(10);
             this.initText = orbitsInRange;
             range--;
             if (orbitsInRange == this.text) {
@@ -104,7 +104,7 @@ class SouthOddDiffusion {
         this.initText = this.text;
         let firstOrbit = this.getSouthOddDiffusion();
         let firstOrbitOdd = firstOrbit;
-        document.getElementById("printText").value += 1 + ". " + firstOrbit +String.fromCharCode(10);
+        document.getElementById("printText").value += 1 + ". " + firstOrbit + String.fromCharCode(10);
         this.initText = firstOrbit;
         let t = 2;
         while (true) {
@@ -114,61 +114,61 @@ class SouthOddDiffusion {
             } else if (firstOrbitOdd == orbitGen) {
                 break;
             }
-            document.getElementById("printText").value += t++ + ". " + orbitGen +String.fromCharCode(10);
+            document.getElementById("printText").value += t++ + ". " + orbitGen + String.fromCharCode(10);
             this.initText = orbitGen;
         }
     }// print all orbit
 
-    extractLettersFrom(text){
-        
-        let extractedLetters ="";
-        
-        for(let i=0; i<text.length; i++){
-            
-          if(this.isLetter(text.charAt(i))){
-            extractedLetters = extractedLetters+text.charAt(i);
-            }else{
+    extractLettersFrom(text) {
+
+        let extractedLetters = "";
+
+        for (let i = 0; i < text.length; i++) {
+
+            if (this.isLetter(text.charAt(i))) {
+                extractedLetters = extractedLetters + text.charAt(i);
+            } else {
                 continue;
             }
         }
-        
+
         return extractedLetters;
     }
-    
-    isLetter(myChar){
+
+    isLetter(myChar) {
         myChar = myChar.toUpperCase();
         let result = false;
-          if(myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91){
-            
-              result = true;
-            }
+        if (myChar.charCodeAt(0) >= 65 && myChar.charCodeAt(0) <= 91) {
+
+            result = true;
+        }
         return result;
     }
-    
-    extractDigitsFrom(text){
-      let extractedDigits ="";
-        
-        for(let i=0; i<text.length; i++){
-            
-          if(this.isDigit(text.charAt(i))){
-            extractedDigits = extractedDigits+text.charAt(i);
-            }else{
+
+    extractDigitsFrom(text) {
+        let extractedDigits = "";
+
+        for (let i = 0; i < text.length; i++) {
+
+            if (this.isDigit(text.charAt(i))) {
+                extractedDigits = extractedDigits + text.charAt(i);
+            } else {
                 continue;
             }
         }
-        
+
         return extractedDigits;
-  }
-    
-    isDigit(myChar){
-     let result = false;
-          if(myChar.charCodeAt(0) >= 48 && myChar.charCodeAt(0) <= 57){
-            
-              result = true;
-            }
+    }
+
+    isDigit(myChar) {
+        let result = false;
+        if (myChar.charCodeAt(0) >= 48 && myChar.charCodeAt(0) <= 57) {
+
+            result = true;
+        }
         return result;
-   }
-    
+    }
+
     /*
     format(message) {
 

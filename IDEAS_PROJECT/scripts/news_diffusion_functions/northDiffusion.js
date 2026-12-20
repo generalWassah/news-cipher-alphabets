@@ -5,11 +5,11 @@ class NorthDiffusion {
         this.originalText = message;
     }
 
-    constructor(text, _PalestineIndex) {
+    constructor(text, _SubstitutionIndex) {
 
         this.text = text.toUpperCase();
         this.initText;
-        this._PalestineIndex = _PalestineIndex;
+        this._SubstitutionIndex = _SubstitutionIndex;
 
         this.modulo;
         this.strtIndex;
@@ -53,9 +53,9 @@ class NorthDiffusion {
             a1 = a2;
         } // for loop for diffusion function
 
-        if (((this._PalestineIndex > -1) && (this._PalestineIndex < this.initText.length)) && (this.initText.length % 2 == 1)) {
+        if (((this._SubstitutionIndex > -1) && (this._SubstitutionIndex < this.initText.length)) && (this.initText.length % 2 == 1)) {
 
-            dChar[this._PalestineIndex] = String.fromCharCode(textPsum + this.strtIndex);
+            dChar[this._SubstitutionIndex] = String.fromCharCode(textPsum + this.strtIndex);
 
         }
         let northDiffusedText = dChar.join("");
